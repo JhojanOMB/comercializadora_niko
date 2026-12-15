@@ -1,19 +1,17 @@
-<section class="space-y-6">
+<section class="w-full min-w-0 overflow-x-clip space-y-6">
   <!-- 1. Retorno -->
   <div class="flex items-center justify-between">
     <a
       href="#/personas"
-      class="inline-flex min-h-10 items-center gap-2 rounded-xl px-2.5 py-1.5 text-sm font-semibold text-stone-700 touch-manipulation transition-colors hover:bg-white hover:text-niko-rojo focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo"
+      class="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl px-2.5 py-1.5 text-sm font-semibold text-stone-700 touch-manipulation transition-colors duration-200 hover:bg-white hover:text-niko-rojo focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo"
     >
-      <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M15 6l-6 6 6 6" />
-      </svg>
+      <span aria-hidden="true">←</span>
       <span>Volver a personas</span>
     </a>
   </div>
 
   <!-- 2. Perfil y acciones sobre la persona -->
-  <header class="rounded-3xl border border-stone-200 bg-white p-4 shadow-2xs sm:p-6">
+  <header class="min-w-0 rounded-3xl border border-stone-200 bg-white p-4 shadow-2xs sm:p-6">
     <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
       <div class="flex min-w-0 items-center gap-3.5">
         <span
@@ -25,22 +23,30 @@
           <p class="text-xs font-semibold uppercase tracking-wider text-stone-500">
             Registro de nómina
           </p>
-          <h1 id="p-titulo" class="truncate font-display text-2xl font-bold tracking-tight text-stone-900 sm:text-3xl"></h1>
+          <h1 id="p-titulo" class="truncate font-display text-2xl font-bold tracking-tight text-stone-900 text-balance sm:text-3xl"></h1>
         </div>
       </div>
 
-      <div class="grid grid-cols-2 gap-2 sm:flex sm:items-center">
+      <div class="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
+        <button
+          id="btn-abrir-modal-dia"
+          type="button"
+          class="col-span-2 inline-flex min-h-11 cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-niko-rojo px-4 py-2 text-sm font-semibold text-white touch-manipulation transition-colors duration-200 hover:bg-[#960e26] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo focus-visible:ring-offset-2 sm:col-span-1"
+        >
+          <span aria-hidden="true">+</span>
+          <span>Registrar día</span>
+        </button>
         <button
           id="btn-editar-nombre"
           type="button"
-          class="inline-flex min-h-10 items-center justify-center rounded-xl border border-stone-300 bg-white px-4 py-2 text-sm font-semibold text-stone-800 touch-manipulation transition-colors hover:border-stone-400 hover:bg-stone-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo"
+          class="inline-flex min-h-11 cursor-pointer items-center justify-center rounded-xl border border-stone-300 bg-white px-4 py-2 text-sm font-semibold text-stone-800 touch-manipulation transition-colors duration-200 hover:border-stone-400 hover:bg-stone-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo"
         >
           Editar nombre
         </button>
         <button
           id="btn-del-persona"
           type="button"
-          class="inline-flex min-h-10 items-center justify-center rounded-xl border border-red-200/80 bg-red-50/50 px-4 py-2 text-sm font-semibold text-red-700 touch-manipulation transition-colors hover:bg-red-100/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600"
+          class="inline-flex min-h-11 cursor-pointer items-center justify-center rounded-xl border border-red-200/80 bg-red-50/50 px-4 py-2 text-sm font-semibold text-red-700 touch-manipulation transition-colors duration-200 hover:bg-red-100/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600"
         >
           Eliminar persona
         </button>
@@ -49,6 +55,7 @@
 
     <form
       id="form-editar-nombre"
+      novalidate
       class="hidden flex-col gap-2.5 border-t border-stone-100 pt-4 sm:mt-4 sm:flex-row sm:items-center"
     >
       <label for="input-nombre-persona" class="sr-only">Nuevo nombre de la persona</label>
@@ -58,19 +65,19 @@
         required
         autocomplete="off"
         placeholder="Nombre completo"
-        class="min-h-11 flex-1 rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-base text-stone-900 touch-manipulation transition-colors focus:border-niko-rojo focus:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo/30 sm:text-sm"
+        class="min-h-11 w-full min-w-0 flex-1 rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-base text-stone-900 touch-manipulation transition-colors duration-200 focus:border-niko-rojo focus:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo/30 sm:text-sm"
       >
       <div class="flex items-center gap-2">
         <button
           type="submit"
-          class="inline-flex min-h-11 flex-1 items-center justify-center rounded-xl bg-niko-rojo px-4 py-2 text-sm font-semibold text-white touch-manipulation transition-colors hover:bg-[#960e26] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo disabled:opacity-60 sm:flex-initial"
+          class="inline-flex min-h-11 flex-1 cursor-pointer items-center justify-center rounded-xl bg-niko-rojo px-4 py-2 text-sm font-semibold text-white touch-manipulation transition-colors duration-200 hover:bg-[#960e26] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo disabled:cursor-not-allowed disabled:opacity-60 sm:flex-initial"
         >
           Guardar nombre
         </button>
         <button
           id="btn-cancelar-nombre"
           type="button"
-          class="inline-flex min-h-11 items-center justify-center rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-sm font-semibold text-stone-700 touch-manipulation transition-colors hover:bg-stone-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-400"
+          class="inline-flex min-h-11 cursor-pointer items-center justify-center rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-sm font-semibold text-stone-700 touch-manipulation transition-colors duration-200 hover:bg-stone-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-400"
         >
           Cancelar
         </button>
@@ -79,126 +86,18 @@
   </header>
 
   <!-- 3. Indicadores de resumen -->
-  <section aria-label="Resumen de nómina">
-    <div id="bento" class="grid grid-cols-2 gap-3.5 sm:gap-4 lg:grid-cols-4"></div>
+  <section aria-label="Resumen de nómina" class="min-w-0">
+    <div id="bento" class="grid min-w-0 grid-cols-2 gap-3.5 sm:gap-4 lg:grid-cols-4"></div>
   </section>
 
-  <!-- 4. Registro de nuevo día trabajado -->
-  <form
-    id="form-dia"
-    class="space-y-5 rounded-3xl border border-stone-200 bg-white p-4 shadow-2xs sm:p-6"
-  >
-    <div class="flex flex-col gap-1 border-b border-stone-100 pb-3.5 sm:flex-row sm:items-center sm:justify-between">
-      <div>
-        <h2 class="font-display text-lg font-bold text-stone-900">Registrar día trabajado</h2>
-        <p class="text-xs text-stone-600 sm:text-sm">
-          Completa fecha, cargo y horario; marca pausas o préstamos si aplican.
-        </p>
-      </div>
-    </div>
-
-    <!-- Grupo A: Fecha, cargo y horario -->
-    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      <label for="d-fecha" class="text-sm font-medium text-stone-800">
-        <span>Fecha</span>
-        <input
-          id="d-fecha"
-          type="date"
-          required
-          class="mt-1.5 min-h-11 w-full rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-base text-stone-900 touch-manipulation transition-colors focus:border-niko-rojo focus:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo/30 sm:text-sm"
-        >
-      </label>
-
-      <label for="p-cargo" class="text-sm font-medium text-stone-800">
-        <span class="inline-flex items-center">
-          Cargo
-          <span data-ayuda="El cargo define la tarifa del día. Los cargos y sus tarifas se editan en Configuración."></span>
-        </span>
-        <select
-          id="p-cargo"
-          class="mt-1.5 min-h-11 w-full rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-base text-stone-900 touch-manipulation transition-colors focus:border-niko-rojo focus:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo/30 sm:text-sm"
-        ></select>
-      </label>
-
-      <label for="d-ent" class="text-sm font-medium text-stone-800">
-        <span>Entrada</span>
-        <input
-          id="d-ent"
-          type="time"
-          required
-          class="mt-1.5 min-h-11 w-full rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-base text-stone-900 touch-manipulation transition-colors focus:border-niko-rojo focus:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo/30 sm:text-sm"
-        >
-      </label>
-
-      <label for="d-sal" class="text-sm font-medium text-stone-800">
-        <span>Salida</span>
-        <input
-          id="d-sal"
-          type="time"
-          required
-          class="mt-1.5 min-h-11 w-full rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-base text-stone-900 touch-manipulation transition-colors focus:border-niko-rojo focus:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo/30 sm:text-sm"
-        >
-      </label>
-    </div>
-
-    <!-- Grupo B: Pausas, préstamo y guardar -->
-    <div class="grid grid-cols-1 gap-4 border-t border-stone-100 pt-4 sm:grid-cols-2 lg:grid-cols-12 lg:items-end">
-      <div class="space-y-1.5 lg:col-span-7">
-        <span class="block text-sm font-medium text-stone-800">Descuentos de pausa</span>
-        <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-          <div class="flex min-h-11 items-center justify-between rounded-xl border border-stone-200 bg-stone-50 px-3.5 py-2">
-            <label for="d-alm" class="inline-flex flex-1 cursor-pointer items-center gap-2.5 text-sm font-medium text-stone-800 touch-manipulation">
-              <input id="d-alm" type="checkbox" checked class="h-4 w-4 accent-[#B3122E] focus-visible:ring-2 focus-visible:ring-niko-rojo">
-              <span id="t-alm">Sí almorzó</span>
-            </label>
-            <span data-ayuda="Si está marcado, se descuentan los minutos de almuerzo de la configuración."></span>
-          </div>
-
-          <div class="flex min-h-11 items-center justify-between rounded-xl border border-stone-200 bg-stone-50 px-3.5 py-2">
-            <label for="d-brk" class="inline-flex flex-1 cursor-pointer items-center gap-2.5 text-sm font-medium text-stone-800 touch-manipulation">
-              <input id="d-brk" type="checkbox" class="h-4 w-4 accent-[#B3122E] focus-visible:ring-2 focus-visible:ring-niko-rojo">
-              <span id="t-brk">No tomó break</span>
-            </label>
-            <span data-ayuda="Si está marcado, se descuentan los minutos de break de la configuración."></span>
-          </div>
-        </div>
-      </div>
-
-      <label for="d-pre" class="text-sm font-medium text-stone-800 lg:col-span-3">
-        <span class="inline-flex items-center">
-          Préstamo (COP)
-          <span data-ayuda="Dinero prestado a la persona ese día. Se descuenta del pago neto."></span>
-        </span>
-        <input
-          id="d-pre"
-          type="number"
-          inputmode="numeric"
-          min="0"
-          step="100"
-          value="0"
-          class="num mt-1.5 min-h-11 w-full rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-base text-stone-900 touch-manipulation transition-colors focus:border-niko-rojo focus:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo/30 sm:text-sm"
-        >
-      </label>
-
-      <div class="sm:col-span-2 lg:col-span-2">
-        <button
-          type="submit"
-          class="inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-niko-rojo px-5 py-2.5 text-sm font-semibold text-white touch-manipulation transition-colors hover:bg-[#960e26] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo focus-visible:ring-offset-2 disabled:opacity-60"
-        >
-          Agregar día
-        </button>
-      </div>
-    </div>
-  </form>
-
-  <!-- 5. Detalle diario de nómina -->
-  <section aria-label="Detalle de días trabajados" class="space-y-2.5">
-    <div class="flex items-center justify-between px-1">
+  <!-- 4. Detalle diario de nómina -->
+  <section aria-label="Detalle de días trabajados" class="min-w-0 space-y-2.5">
+    <div class="flex items-center justify-between gap-2 px-1">
       <h2 class="font-display text-lg font-bold text-stone-900">Días registrados</h2>
-      <span class="text-xs text-stone-500 md:hidden">Desliza horizontalmente para ver todas las columnas</span>
+      <span class="text-xs text-stone-600 md:hidden">Desliza horizontalmente para ver todas las columnas</span>
     </div>
 
-    <div class="overflow-x-auto rounded-3xl border border-stone-200 bg-white shadow-2xs">
+    <div class="w-full max-w-full overflow-x-auto rounded-3xl border border-stone-200 bg-white shadow-2xs">
       <table class="w-full min-w-[1160px] border-collapse text-sm">
         <thead class="border-b border-stone-200 bg-stone-50 text-left text-xs font-semibold uppercase tracking-wide text-stone-700">
           <tr>
@@ -248,4 +147,142 @@
       </table>
     </div>
   </section>
+
+  <!-- 5. Modal de registro de día trabajado -->
+  <dialog
+    id="modal-dia"
+    aria-labelledby="modal-dia-titulo"
+    class="m-auto w-full max-w-2xl rounded-3xl border border-stone-200 bg-white p-0 text-stone-900 shadow-2xl backdrop:bg-stone-950/50 open:flex open:flex-col"
+  >
+    <div class="flex items-center justify-between gap-3 border-b border-stone-100 px-5 py-4 sm:px-6">
+      <div class="min-w-0">
+        <h2 id="modal-dia-titulo" class="font-display text-lg font-bold text-stone-900">
+          Registrar día trabajado
+        </h2>
+        <p class="text-xs text-stone-600 sm:text-sm">
+          Completa fecha, cargo y horario; marca pausas o préstamos si aplican.
+        </p>
+      </div>
+      <button
+        id="btn-cerrar-modal-dia"
+        type="button"
+        aria-label="Cerrar ventana"
+        class="inline-flex min-h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-stone-200 text-base font-semibold text-stone-700 touch-manipulation transition-colors duration-200 hover:bg-stone-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo"
+      >
+        <span aria-hidden="true">×</span>
+      </button>
+    </div>
+
+    <form id="form-dia" novalidate class="min-w-0 space-y-5 p-5 sm:p-6">
+      <!-- Grupo A: Fecha, cargo y horario -->
+      <div class="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="min-w-0 space-y-1.5">
+          <label for="d-fecha" class="block text-sm font-medium text-stone-800">
+            Fecha
+          </label>
+          <input
+            id="d-fecha"
+            type="date"
+            required
+            class="num min-h-11 w-full min-w-0 rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-base text-stone-900 touch-manipulation transition-colors duration-200 focus:border-niko-rojo focus:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo/30 sm:text-sm"
+          >
+        </div>
+
+        <div class="min-w-0 space-y-1.5">
+          <div class="flex items-center justify-between gap-1">
+            <label for="p-cargo" class="block text-sm font-medium text-stone-800">
+              Cargo
+            </label>
+            <span data-ayuda="El cargo define la tarifa del día. Los cargos y sus tarifas se editan en Configuración."></span>
+          </div>
+          <select
+            id="p-cargo"
+            class="min-h-11 w-full min-w-0 rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-base text-stone-900 touch-manipulation transition-colors duration-200 focus:border-niko-rojo focus:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo/30 sm:text-sm"
+          ></select>
+        </div>
+
+        <div class="min-w-0 space-y-1.5">
+          <label for="d-ent" class="block text-sm font-medium text-stone-800">
+            Entrada
+          </label>
+          <input
+            id="d-ent"
+            type="time"
+            required
+            class="num min-h-11 w-full min-w-0 rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-base text-stone-900 touch-manipulation transition-colors duration-200 focus:border-niko-rojo focus:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo/30 sm:text-sm"
+          >
+        </div>
+
+        <div class="min-w-0 space-y-1.5">
+          <label for="d-sal" class="block text-sm font-medium text-stone-800">
+            Salida
+          </label>
+          <input
+            id="d-sal"
+            type="time"
+            required
+            class="num min-h-11 w-full min-w-0 rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-base text-stone-900 touch-manipulation transition-colors duration-200 focus:border-niko-rojo focus:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo/30 sm:text-sm"
+          >
+        </div>
+      </div>
+
+      <!-- Grupo B: Pausas y préstamo -->
+      <div class="grid min-w-0 grid-cols-1 gap-4 border-t border-stone-100 pt-4 sm:grid-cols-2">
+        <div class="min-w-0 space-y-1.5 sm:col-span-2">
+          <span class="block text-sm font-medium text-stone-800">Descuentos de pausa</span>
+          <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            <div class="flex min-h-11 min-w-0 items-center justify-between gap-2 rounded-xl border border-stone-200 bg-stone-50 px-3.5 py-2">
+              <label for="d-alm" class="inline-flex min-w-0 flex-1 cursor-pointer items-center gap-2.5 text-sm font-medium text-stone-800 touch-manipulation">
+                <input id="d-alm" type="checkbox" checked class="h-4 w-4 shrink-0 accent-[#B3122E] focus-visible:ring-2 focus-visible:ring-niko-rojo">
+                <span id="t-alm" class="truncate">Sí almorzó</span>
+              </label>
+              <span data-ayuda="Si está marcado, se descuentan los minutos de almuerzo de la configuración."></span>
+            </div>
+
+            <div class="flex min-h-11 min-w-0 items-center justify-between gap-2 rounded-xl border border-stone-200 bg-stone-50 px-3.5 py-2">
+              <label for="d-brk" class="inline-flex min-w-0 flex-1 cursor-pointer items-center gap-2.5 text-sm font-medium text-stone-800 touch-manipulation">
+                <input id="d-brk" type="checkbox" class="h-4 w-4 shrink-0 accent-[#B3122E] focus-visible:ring-2 focus-visible:ring-niko-rojo">
+                <span id="t-brk" class="truncate">No tomó break</span>
+              </label>
+              <span data-ayuda="Si está marcado, se descuentan los minutos de break de la configuración."></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="min-w-0 space-y-1.5 sm:col-span-2">
+          <div class="flex items-center justify-between gap-1">
+            <label for="d-pre" class="block text-sm font-medium text-stone-800">
+              Préstamo (COP)
+            </label>
+            <span data-ayuda="Dinero prestado a la persona ese día. Se descuenta del pago neto."></span>
+          </div>
+          <input
+            id="d-pre"
+            type="number"
+            inputmode="numeric"
+            min="0"
+            step="100"
+            value="0"
+            class="num min-h-11 w-full min-w-0 rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-base text-stone-900 touch-manipulation transition-colors duration-200 focus:border-niko-rojo focus:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo/30 sm:text-sm"
+          >
+        </div>
+      </div>
+
+      <div class="flex flex-col-reverse gap-2.5 border-t border-stone-100 pt-4 sm:flex-row sm:justify-end">
+        <button
+          id="btn-cancelar-modal-dia"
+          type="button"
+          class="inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-xl border border-stone-300 bg-white px-4 py-2.5 text-sm font-semibold text-stone-800 touch-manipulation transition-colors duration-200 hover:bg-stone-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo sm:w-auto"
+        >
+          Cancelar
+        </button>
+        <button
+          type="submit"
+          class="inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-xl bg-niko-rojo px-5 py-2.5 text-sm font-semibold text-white touch-manipulation transition-colors duration-200 hover:bg-[#960e26] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+        >
+          Agregar día
+        </button>
+      </div>
+    </form>
+  </dialog>
 </section>

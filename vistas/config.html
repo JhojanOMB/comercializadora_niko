@@ -1,5 +1,5 @@
-<section class="mx-auto w-full max-w-4xl space-y-6">
-  <header class="space-y-1">
+<section class="w-full max-w-full overflow-x-clip space-y-6">
+  <header class="min-w-0 space-y-1">
     <h1 class="font-display text-2xl font-bold tracking-tight text-stone-900 text-balance sm:text-3xl">
       Configuración
     </h1>
@@ -11,12 +11,12 @@
   <form
     id="form-cfg"
     novalidate
-    class="space-y-8 rounded-3xl border border-stone-200 bg-white p-4 shadow-2xs sm:p-6"
+    class="w-full min-w-0 space-y-8 rounded-3xl border border-stone-200 bg-white p-4 shadow-2xs sm:p-6"
   >
-    <div class="grid gap-4 sm:grid-cols-3 sm:gap-5">
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-5">
       <div class="min-w-0 space-y-1.5">
-        <div class="flex items-center justify-between gap-2">
-          <label for="c-jor" class="text-sm font-medium text-stone-800">
+        <div class="flex min-w-0 items-center justify-between gap-2">
+          <label for="c-jor" class="min-w-0 text-sm font-medium text-stone-800">
             Jornada normal (horas)
           </label>
           <span
@@ -33,14 +33,14 @@
           min="1"
           required
           aria-describedby="c-jor-error"
-          class="num min-h-11 w-full min-w-0 rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-base text-stone-900 placeholder:text-stone-400 touch-manipulation transition-colors duration-200 focus:border-niko-rojo focus:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo/30 disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm"
+          class="num block min-h-11 w-full min-w-0 max-w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-base text-stone-900 placeholder:text-stone-400 touch-manipulation transition-colors duration-200 focus:border-niko-rojo focus:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo/30 disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm"
         >
         <p id="c-jor-error" role="alert" aria-live="polite" class="hidden text-xs font-medium text-red-700"></p>
       </div>
 
       <div class="min-w-0 space-y-1.5">
-        <div class="flex items-center justify-between gap-2">
-          <label for="c-alm" class="text-sm font-medium text-stone-800">
+        <div class="flex min-w-0 items-center justify-between gap-2">
+          <label for="c-alm" class="min-w-0 text-sm font-medium text-stone-800">
             Minutos de almuerzo
           </label>
           <span
@@ -57,14 +57,14 @@
           step="5"
           required
           aria-describedby="c-alm-error"
-          class="num min-h-11 w-full min-w-0 rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-base text-stone-900 placeholder:text-stone-400 touch-manipulation transition-colors duration-200 focus:border-niko-rojo focus:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo/30 disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm"
+          class="num block min-h-11 w-full min-w-0 max-w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-base text-stone-900 placeholder:text-stone-400 touch-manipulation transition-colors duration-200 focus:border-niko-rojo focus:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo/30 disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm"
         >
         <p id="c-alm-error" role="alert" aria-live="polite" class="hidden text-xs font-medium text-red-700"></p>
       </div>
 
       <div class="min-w-0 space-y-1.5">
-        <div class="flex items-center justify-between gap-2">
-          <label for="c-brk" class="text-sm font-medium text-stone-800">
+        <div class="flex min-w-0 items-center justify-between gap-2">
+          <label for="c-brk" class="min-w-0 text-sm font-medium text-stone-800">
             Minutos de break
           </label>
           <span
@@ -81,14 +81,14 @@
           step="5"
           required
           aria-describedby="c-brk-error"
-          class="num min-h-11 w-full min-w-0 rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-base text-stone-900 placeholder:text-stone-400 touch-manipulation transition-colors duration-200 focus:border-niko-rojo focus:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo/30 disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm"
+          class="num block min-h-11 w-full min-w-0 max-w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-base text-stone-900 placeholder:text-stone-400 touch-manipulation transition-colors duration-200 focus:border-niko-rojo focus:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo/30 disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm"
         >
         <p id="c-brk-error" role="alert" aria-live="polite" class="hidden text-xs font-medium text-red-700"></p>
       </div>
     </div>
 
-    <div class="space-y-3 border-t border-stone-100 pt-6">
-      <div class="flex flex-wrap items-center justify-between gap-3">
+    <div class="min-w-0 space-y-3 border-t border-stone-100 pt-6">
+      <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-2">
         <div class="flex min-w-0 items-center gap-1.5">
           <h2 class="font-display text-lg font-bold text-stone-900">
             Cargos y tarifa de un día completo
@@ -102,7 +102,7 @@
         <button
           id="add-cargo"
           type="button"
-          class="inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-xl border border-niko-rojo/25 bg-red-50/60 px-3.5 py-2 text-sm font-semibold text-niko-rojo touch-manipulation transition-colors duration-200 hover:bg-red-100/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+          class="inline-flex min-h-11 w-full shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-niko-rojo/25 bg-red-50/60 px-3.5 py-2 text-sm font-semibold text-niko-rojo touch-manipulation transition-colors duration-200 hover:bg-red-100/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
         >
           <span aria-hidden="true">+</span>
           <span>Agregar cargo</span>
@@ -116,11 +116,11 @@
         <span class="w-11 shrink-0" aria-hidden="true"></span>
       </div>
 
-      <div id="cargos" class="space-y-2.5" aria-live="polite"></div>
+      <div id="cargos" class="min-w-0 space-y-2.5" aria-live="polite"></div>
     </div>
 
     <div class="flex flex-col-reverse gap-3 border-t border-stone-100 pt-6 sm:flex-row sm:items-center sm:justify-between">
-      <p id="cfg-status" role="status" aria-live="polite" class="text-sm text-stone-600"></p>
+      <p id="cfg-status" role="status" aria-live="polite" class="min-w-0 text-sm text-stone-600"></p>
 
       <button
         type="submit"

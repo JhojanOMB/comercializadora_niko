@@ -19,9 +19,9 @@ const ICON_TRASH = SVG("M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13");
 let CFG = structuredClone(DEF);
 
 /* Skeletons: bloques grises con brillo mientras llegan los datos */
-const SK = (cls = "") => `<div class="skeleton ${cls}" aria-hidden="true"></div>`;
+const SK = (cls = "") => `<div class="skeleton max-w-full ${cls}" aria-hidden="true"></div>`;
 const esqueletoPersonas = () => [0, 1, 2].map(i => `
-  <div class="flex flex-col justify-between gap-6 rounded-3xl border border-stone-200 bg-white p-5 ${i === 0 ? "md:col-span-2" : ""}">
+  <div class="flex min-w-0 flex-col justify-between gap-6 rounded-3xl border border-stone-200 bg-white p-5 ${i === 0 ? "md:col-span-2" : ""}">
     ${SK("h-10 w-44")}${SK("h-8 w-32")}
   </div>`).join("");
 const esqueletoBento = () =>
@@ -29,10 +29,10 @@ const esqueletoBento = () =>
 const esqueletoFilas = () => [0, 1, 2, 3].map(() =>
   `<tr class="border-t border-stone-100"><td colspan="14" class="p-3">${SK("h-6 w-full")}</td></tr>`).join("");
 
-/* Ayuda desplegable: el "?" muestra para qué sirve cada campo */
-const ayuda = t => `<details class="relative ml-1 inline-block align-middle">
+/* Ayuda desplegable: ajustada para no desbordarse en pantallas pequeñas */
+const ayuda = t => `<details class="relative ml-1 inline-block shrink-0 align-middle">
   <summary class="inline-flex h-6 w-6 cursor-pointer list-none items-center justify-center rounded-full border border-stone-300 bg-white text-xs font-bold text-stone-700 touch-manipulation transition-colors hover:border-niko-rojo hover:text-niko-rojo focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo" aria-label="Ayuda">?</summary>
-  <p class="absolute left-0 z-20 mt-1.5 w-64 rounded-xl border border-stone-200 bg-white p-3 text-xs font-normal leading-relaxed text-stone-700 shadow-xl">${esc(t)}</p>
+  <p class="fixed inset-x-4 z-30 mt-1.5 rounded-xl border border-stone-200 bg-white p-3 text-xs font-normal leading-relaxed text-stone-700 shadow-xl sm:absolute sm:inset-x-auto sm:left-0 sm:w-64">${esc(t)}</p>
 </details>`;
 
 /* Avisos y acciones con manejo de error */
@@ -93,7 +93,8 @@ let navegacion = 0;
 
 async function cargarVista(nombre) {
   const main = $("#main");
-  main.innerHTML = `<div class="space-y-6" aria-busy="true" aria-label="Cargando vista">${SK("h-9 w-56")}${SK("h-40")}</div>`;
+  main.classList.add("min-w-0", "overflow-x-clip");
+  main.innerHTML = `<div class="min-w-0 space-y-6" aria-busy="true" aria-label="Cargando vista">${SK("h-9 w-56 max-w-full")}${SK("h-40 w-full")}</div>`;
   try {
     const r = await fetch(`vistas/${nombre}.html`, { cache: "no-store" });
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
@@ -166,18 +167,41 @@ async function route() {
 /* ---------- Personas (bento de tarjetas) ---------- */
 async function pintarPersonas(turno = navegacion) {
   const form = $("#form-persona");
+  const inputNombre = $("#p-nombre");
+  const errorNombre = $("#p-nombre-error");
+
+  const limpiarError = () => {
+    if (!errorNombre) return;
+    errorNombre.textContent = "";
+    errorNombre.classList.add("hidden");
+    inputNombre?.removeAttribute("aria-invalid");
+  };
+
+  const mostrarError = msg => {
+    if (errorNombre) {
+      errorNombre.textContent = msg;
+      errorNombre.classList.remove("hidden");
+    }
+    inputNombre?.setAttribute("aria-invalid", "true");
+    inputNombre?.focus();
+    aviso(msg, true);
+  };
+
   if (form) {
+    form.classList.add("min-w-0");
+    inputNombre?.addEventListener("input", limpiarError);
+
     form.onsubmit = e => {
       e.preventDefault();
-      const inputNombre = $("#p-nombre");
       const nombre = (inputNombre?.value || "").trim();
       if (!nombre) {
-        inputNombre?.focus();
-        return aviso("Escribe el nombre de la persona.", true);
+        return mostrarError("Escribe el nombre de la persona.");
       }
+      limpiarError();
       accion(async () => {
         await D.crearPersona(nombre);
         form.reset();
+        limpiarError();
         await pintarPersonas(navegacion);
       }, "Persona agregada", form);
     };
@@ -193,25 +217,26 @@ async function pintarPersonas(turno = navegacion) {
   if (turno !== navegacion) return;
 
   const tarjeta = ({ p, r }, i) => `
-    <a href="#/persona/${esc(p.id)}" class="group flex min-h-32 flex-col justify-between gap-6 rounded-3xl border border-stone-200 bg-white p-5 touch-manipulation transition-colors hover:border-niko-rojo focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo focus-visible:ring-offset-2 ${i === 0 ? "md:col-span-2" : ""}">
-      <div class="flex items-center gap-3">
+    <a href="#/persona/${esc(p.id)}" class="group flex min-h-32 min-w-0 flex-col justify-between gap-6 rounded-3xl border border-stone-200 bg-white p-5 touch-manipulation transition-colors duration-200 hover:border-niko-rojo focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo focus-visible:ring-offset-2 ${i === 0 ? "md:col-span-2" : ""}">
+      <div class="flex min-w-0 items-center gap-3">
         <span aria-hidden="true" class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-niko-hielo font-display font-bold text-niko-rojo">${esc((p.nombre || "?").charAt(0).toUpperCase())}</span>
-        <h2 class="font-display text-lg font-bold text-stone-900">${esc(p.nombre)}</h2>
+        <h2 class="min-w-0 truncate font-display text-lg font-bold text-stone-900">${esc(p.nombre)}</h2>
       </div>
-      <div class="flex items-end justify-between gap-4">
-        <div>
+      <div class="flex flex-wrap items-end justify-between gap-2 sm:gap-4">
+        <div class="min-w-0">
           <p class="text-sm text-stone-600">Por pagar</p>
-          <p class="num font-display text-2xl font-bold text-niko-rojo">${cop(r.pendiente)}</p>
+          <p class="num font-display text-2xl font-bold text-niko-rojo tabular-nums">${cop(r.pendiente)}</p>
         </div>
-        <p class="text-sm text-stone-600">${r.diasPend.length} días pendientes</p>
+        <p class="text-sm text-stone-600 tabular-nums">${r.diasPend.length} días pendientes</p>
       </div>
     </a>`;
 
   const lista = $("#lista");
   if (lista) {
+    lista.classList.add("min-w-0");
     lista.innerHTML = datos.length
       ? datos.map(tarjeta).join("")
-      : `<div class="col-span-full rounded-3xl border border-dashed border-stone-300 p-10 text-center text-stone-600">
+      : `<div class="col-span-full min-w-0 rounded-3xl border border-dashed border-stone-300 bg-white/60 p-8 text-center text-sm text-stone-600 sm:p-10 sm:text-base">
            Aún no hay personas. Agrega la primera arriba.
          </div>`;
   }
@@ -312,6 +337,7 @@ async function pintarPersona(pid, turno = navegacion) {
 
   const formDia = $("#form-dia");
   if (formDia) {
+    formDia.classList.add("min-w-0");
     formDia.onsubmit = e => {
       e.preventDefault();
       const form = e.target;
@@ -353,25 +379,26 @@ async function pintarNomina(pid, turno = navegacion) {
 
   const bento = $("#bento");
   if (bento) {
+    bento.classList.add("min-w-0");
     bento.innerHTML = `
-      <div class="col-span-2 rounded-3xl bg-niko-rojo p-6 text-white lg:col-span-2">
+      <div class="col-span-2 min-w-0 rounded-3xl bg-niko-rojo p-5 text-white sm:p-6 lg:col-span-2">
         <p class="text-sm text-white/85">Por pagar</p>
-        <p class="num mt-2 font-display text-4xl font-bold">${cop(r.pendiente)}</p>
+        <p class="num mt-2 font-display text-3xl font-bold sm:text-4xl">${cop(r.pendiente)}</p>
         <p class="mt-2 text-sm text-white/85">${r.diasPend.length} días sin pagar</p>
       </div>
-      <div class="rounded-3xl border border-stone-200 bg-white p-5">
+      <div class="min-w-0 rounded-3xl border border-stone-200 bg-white p-4 sm:p-5">
         <p class="text-sm text-stone-600">Ya pagado</p>
-        <p class="num mt-2 font-display text-2xl font-bold text-stone-900">${cop(r.pagado)}</p>
+        <p class="num mt-2 font-display text-xl font-bold text-stone-900 sm:text-2xl">${cop(r.pagado)}</p>
       </div>
-      <div class="rounded-3xl border border-stone-200 bg-white p-5">
+      <div class="min-w-0 rounded-3xl border border-stone-200 bg-white p-4 sm:p-5">
         <p class="text-sm text-stone-600">Tiempo de más</p>
-        <p class="num mt-2 font-display text-2xl font-bold text-stone-900">${hm(r.extraMin)}</p>
+        <p class="num mt-2 font-display text-xl font-bold text-stone-900 sm:text-2xl">${hm(r.extraMin)}</p>
       </div>
-      <div class="rounded-3xl border border-stone-200 bg-white p-5">
+      <div class="min-w-0 rounded-3xl border border-stone-200 bg-white p-4 sm:p-5">
         <p class="text-sm text-stone-600">Horas trabajadas</p>
-        <p class="num mt-2 font-display text-2xl font-bold text-stone-900">${hm(r.trabMin)}</p>
+        <p class="num mt-2 font-display text-xl font-bold text-stone-900 sm:text-2xl">${hm(r.trabMin)}</p>
       </div>
-      <div class="col-span-2 rounded-3xl bg-niko-hielo p-5 lg:col-span-3">
+      <div class="col-span-2 min-w-0 rounded-3xl bg-niko-hielo p-4 sm:p-5 lg:col-span-3">
         <p class="text-sm font-semibold text-stone-900">Días sin pagar</p>
         <p class="mt-3 flex flex-wrap gap-1.5 text-sm">${chips || '<span class="text-stone-700">Todo pagado</span>'}</p>
         ${r.incompletos ? `<p class="mt-3 text-xs text-stone-700">${r.incompletos} día(s) sin hora de entrada o salida no suman al total.</p>` : ""}
@@ -381,7 +408,7 @@ async function pintarNomina(pid, turno = navegacion) {
   const fila = d => {
     const c = calcDia(d, CFG);
     const n = fn => (c.ok ? fn() : `<span class="text-stone-500">—</span>`);
-    const hora = campo => `<input type="time" data-id="${esc(d.id)}" data-f="${campo}" aria-label="${campo === "entrada" ? "Hora de entrada" : "Hora de salida"}" value="${esc(d[campo] || "")}" class="min-h-10 rounded-lg border border-stone-300 px-2 py-1 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo">`;
+    const hora = campo => `<input type="time" data-id="${esc(d.id)}" data-f="${campo}" aria-label="${campo === "entrada" ? "Hora de entrada" : "Hora de salida"}" value="${esc(d[campo] || "")}" class="min-h-10 min-w-0 rounded-lg border border-stone-300 px-2 py-1 text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo sm:text-sm">`;
     const check = campo => {
       const etiqueta = campo === "almuerzo" ? "Almorzó" : campo === "break" ? "Tomó break" : "Pagado";
       return `<label class="inline-flex min-h-10 cursor-pointer items-center gap-2 whitespace-nowrap px-1.5 text-xs font-medium text-stone-800 touch-manipulation">
@@ -402,10 +429,10 @@ async function pintarNomina(pid, turno = navegacion) {
       <td class="num p-3 text-stone-800">${n(() => hm(c.normal))}</td>
       <td class="num p-3 text-stone-800">${n(() => hm(c.extra))}</td>
       <td class="num p-3 text-stone-800">${n(() => cop(c.pago))}</td>
-      <td class="p-3"><input type="number" min="0" step="100" data-id="${esc(d.id)}" data-f="prestamo" value="${prestamoVal}" aria-label="Préstamo" class="num min-h-10 w-28 rounded-lg border border-stone-300 px-2 py-1 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo"></td>
+      <td class="p-3"><input type="number" min="0" step="100" data-id="${esc(d.id)}" data-f="prestamo" value="${prestamoVal}" aria-label="Préstamo" class="num min-h-10 w-28 min-w-0 rounded-lg border border-stone-300 px-2 py-1 text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo sm:text-sm"></td>
       <td class="num p-3 font-semibold text-stone-900">${n(() => cop(c.neto))}</td>
       <td class="p-3 text-center">${check("pagado")}</td>
-      <td class="p-3 text-right"><button type="button" data-del="${esc(d.id)}" class="inline-flex min-h-10 min-w-10 items-center justify-center rounded-lg p-2 text-stone-600 touch-manipulation transition-colors hover:bg-red-50 hover:text-red-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo" aria-label="Eliminar día">${ICON_TRASH}</button></td>
+      <td class="p-3 text-right"><button type="button" data-del="${esc(d.id)}" class="inline-flex min-h-10 min-w-10 cursor-pointer items-center justify-center rounded-lg p-2 text-stone-600 touch-manipulation transition-colors hover:bg-red-50 hover:text-red-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo" aria-label="Eliminar día">${ICON_TRASH}</button></td>
     </tr>`;
   };
 
@@ -472,14 +499,19 @@ function pintarConfig() {
   const pintar = () => {
     const cont = $("#cargos");
     if (!cont) return;
+    cont.classList.add("min-w-0");
     cont.innerHTML = L.cargos.map(c => `
-      <div class="flex items-center gap-2">
+      <div class="flex min-w-0 flex-col gap-2 rounded-2xl border border-stone-200/80 bg-stone-50/50 p-2.5 sm:flex-row sm:items-center sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0">
         <input type="text" data-id="${esc(c.id)}" data-k="nombre" value="${esc(c.nombre)}" aria-label="Nombre del cargo"
-               class="min-h-11 flex-1 rounded-xl border border-stone-300 px-3 py-2.5 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo">
-        <input type="number" min="0" step="500" data-id="${esc(c.id)}" data-k="tarifa" value="${esc(c.tarifa)}" aria-label="Tarifa de un día completo"
-               class="num min-h-11 w-40 rounded-xl border border-stone-300 px-3 py-2.5 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo">
-        <button type="button" data-rm="${esc(c.id)}" aria-label="Quitar cargo"
-                class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg p-2.5 text-stone-600 touch-manipulation transition-colors hover:bg-red-50 hover:text-red-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo">${ICON_TRASH}</button>
+               class="min-h-11 w-full min-w-0 flex-1 rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-base text-stone-900 touch-manipulation transition-colors duration-200 focus:border-niko-rojo focus:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo sm:text-sm">
+        <div class="flex min-w-0 items-center gap-2 sm:contents">
+          <input type="number" min="0" step="500" data-id="${esc(c.id)}" data-k="tarifa" value="${esc(c.tarifa)}" aria-label="Tarifa de un día completo"
+                 class="num min-h-11 min-w-0 flex-1 rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-base text-stone-900 touch-manipulation transition-colors duration-200 focus:border-niko-rojo focus:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo sm:w-40 sm:flex-none sm:shrink-0 sm:text-sm">
+          <button type="button" data-rm="${esc(c.id)}" aria-label="Quitar cargo"
+                  class="inline-flex min-h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-stone-200 bg-white p-2.5 text-stone-600 touch-manipulation transition-colors duration-200 hover:bg-red-50 hover:text-red-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo sm:border-0 sm:bg-transparent">
+            ${ICON_TRASH}
+          </button>
+        </div>
       </div>`).join("");
   };
   pintar();
@@ -506,6 +538,7 @@ function pintarConfig() {
 
   const formCfg = $("#form-cfg");
   if (formCfg) {
+    formCfg.classList.add("min-w-0");
     formCfg.onsubmit = e => {
       e.preventDefault();
       leer();
