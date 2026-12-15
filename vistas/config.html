@@ -1,74 +1,108 @@
-<section class="space-y-6">
-  <header>
-    <h1 class="font-display text-2xl font-bold tracking-tight text-stone-900 sm:text-3xl">
+<section class="mx-auto w-full max-w-4xl space-y-6">
+  <header class="space-y-1">
+    <h1 class="font-display text-2xl font-bold tracking-tight text-stone-900 text-balance sm:text-3xl">
       Configuración
     </h1>
-    <p class="mt-1 text-sm text-stone-600 sm:text-base">
+    <p class="text-sm leading-relaxed text-stone-600 sm:text-base">
       Estos valores se aplican a todas las personas.
     </p>
   </header>
 
   <form
     id="form-cfg"
+    novalidate
     class="space-y-8 rounded-3xl border border-stone-200 bg-white p-4 shadow-2xs sm:p-6"
   >
     <div class="grid gap-4 sm:grid-cols-3 sm:gap-5">
-      <label for="c-jor" class="text-sm font-medium text-stone-800">
-        <span>Jornada normal (horas)</span>
-        <span data-ayuda="Horas que equivalen a un día completo. Lo que pase de esa cifra cuenta como tiempo de más."></span>
+      <div class="min-w-0 space-y-1.5">
+        <div class="flex items-center justify-between gap-2">
+          <label for="c-jor" class="text-sm font-medium text-stone-800">
+            Jornada normal (horas)
+          </label>
+          <span
+            class="shrink-0"
+            data-ayuda="Horas que equivalen a un día completo. Lo que pase de esa cifra cuenta como tiempo de más."
+          ></span>
+        </div>
         <input
           id="c-jor"
+          name="jornada_horas"
           type="number"
           inputmode="decimal"
           step="0.5"
           min="1"
           required
-          class="num mt-1.5 min-h-11 w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-base text-stone-900 touch-manipulation transition-colors focus:border-niko-rojo focus:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo/30 sm:text-sm"
+          aria-describedby="c-jor-error"
+          class="num min-h-11 w-full min-w-0 rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-base text-stone-900 placeholder:text-stone-400 touch-manipulation transition-colors duration-200 focus:border-niko-rojo focus:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo/30 disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm"
         >
-      </label>
+        <p id="c-jor-error" role="alert" aria-live="polite" class="hidden text-xs font-medium text-red-700"></p>
+      </div>
 
-      <label for="c-alm" class="text-sm font-medium text-stone-800">
-        <span>Minutos de almuerzo</span>
-        <span data-ayuda="Tiempo que se descuenta cuando la persona marcó que almorzó."></span>
+      <div class="min-w-0 space-y-1.5">
+        <div class="flex items-center justify-between gap-2">
+          <label for="c-alm" class="text-sm font-medium text-stone-800">
+            Minutos de almuerzo
+          </label>
+          <span
+            class="shrink-0"
+            data-ayuda="Tiempo que se descuenta cuando la persona marcó que almorzó."
+          ></span>
+        </div>
         <input
           id="c-alm"
+          name="minutos_almuerzo"
           type="number"
           inputmode="numeric"
           min="0"
           step="5"
           required
-          class="num mt-1.5 min-h-11 w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-base text-stone-900 touch-manipulation transition-colors focus:border-niko-rojo focus:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo/30 sm:text-sm"
+          aria-describedby="c-alm-error"
+          class="num min-h-11 w-full min-w-0 rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-base text-stone-900 placeholder:text-stone-400 touch-manipulation transition-colors duration-200 focus:border-niko-rojo focus:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo/30 disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm"
         >
-      </label>
+        <p id="c-alm-error" role="alert" aria-live="polite" class="hidden text-xs font-medium text-red-700"></p>
+      </div>
 
-      <label for="c-brk" class="text-sm font-medium text-stone-800">
-        <span>Minutos de break</span>
-        <span data-ayuda="Tiempo que se descuenta cuando la persona marcó que tomó el break."></span>
+      <div class="min-w-0 space-y-1.5">
+        <div class="flex items-center justify-between gap-2">
+          <label for="c-brk" class="text-sm font-medium text-stone-800">
+            Minutos de break
+          </label>
+          <span
+            class="shrink-0"
+            data-ayuda="Tiempo que se descuenta cuando la persona marcó que tomó el break."
+          ></span>
+        </div>
         <input
           id="c-brk"
+          name="minutos_break"
           type="number"
           inputmode="numeric"
           min="0"
           step="5"
           required
-          class="num mt-1.5 min-h-11 w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-base text-stone-900 touch-manipulation transition-colors focus:border-niko-rojo focus:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo/30 sm:text-sm"
+          aria-describedby="c-brk-error"
+          class="num min-h-11 w-full min-w-0 rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-base text-stone-900 placeholder:text-stone-400 touch-manipulation transition-colors duration-200 focus:border-niko-rojo focus:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo/30 disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm"
         >
-      </label>
+        <p id="c-brk-error" role="alert" aria-live="polite" class="hidden text-xs font-medium text-red-700"></p>
+      </div>
     </div>
 
     <div class="space-y-3 border-t border-stone-100 pt-6">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-1.5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex min-w-0 items-center gap-1.5">
           <h2 class="font-display text-lg font-bold text-stone-900">
             Cargos y tarifa de un día completo
           </h2>
-          <span data-ayuda="Tarifa de la jornada normal para cada cargo. Por hora se paga: tarifa ÷ jornada normal. Ejemplo: Producción, $60.000."></span>
+          <span
+            class="shrink-0"
+            data-ayuda="Tarifa de la jornada normal para cada cargo. Por hora se paga: tarifa ÷ jornada normal. Ejemplo: Producción, $60.000."
+          ></span>
         </div>
 
         <button
           id="add-cargo"
           type="button"
-          class="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-niko-rojo/25 bg-red-50/60 px-3.5 py-2 text-sm font-semibold text-niko-rojo touch-manipulation transition-colors hover:bg-red-100/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo"
+          class="inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-xl border border-niko-rojo/25 bg-red-50/60 px-3.5 py-2 text-sm font-semibold text-niko-rojo touch-manipulation transition-colors duration-200 hover:bg-red-100/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
         >
           <span aria-hidden="true">+</span>
           <span>Agregar cargo</span>
@@ -76,19 +110,21 @@
       </div>
 
       <!-- Encabezado guía para columnas -->
-      <div class="hidden items-center gap-2 px-1 text-xs font-semibold text-stone-500 sm:flex" aria-hidden="true">
-        <span class="flex-1">Nombre del cargo</span>
-        <span class="w-40">Tarifa diaria (COP)</span>
-        <span class="w-11"></span>
+      <div class="hidden items-center gap-2 px-1 text-xs font-semibold text-stone-600 sm:flex">
+        <span class="min-w-0 flex-1">Nombre del cargo</span>
+        <span class="w-40 shrink-0">Tarifa diaria (COP)</span>
+        <span class="w-11 shrink-0" aria-hidden="true"></span>
       </div>
 
-      <div id="cargos" class="space-y-2.5"></div>
+      <div id="cargos" class="space-y-2.5" aria-live="polite"></div>
     </div>
 
-    <div class="flex justify-end border-t border-stone-100 pt-6">
+    <div class="flex flex-col-reverse gap-3 border-t border-stone-100 pt-6 sm:flex-row sm:items-center sm:justify-between">
+      <p id="cfg-status" role="status" aria-live="polite" class="text-sm text-stone-600"></p>
+
       <button
         type="submit"
-        class="inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-niko-rojo px-6 py-2.5 text-sm font-semibold text-white touch-manipulation transition-colors hover:bg-[#960e26] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo focus-visible:ring-offset-2 disabled:opacity-60 sm:w-auto"
+        class="inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-xl bg-niko-rojo px-6 py-2.5 text-sm font-semibold text-white touch-manipulation transition-colors duration-200 hover:bg-[#960e26] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
       >
         Guardar configuración
       </button>
