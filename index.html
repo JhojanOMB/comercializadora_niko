@@ -4,47 +4,109 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Nómina · Comercializadora Niko</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    tailwind.config = { theme: { extend: {
-      colors: { niko: { rojo: '#B3122E', oro: '#E8A900', hielo: '#DCEFF8' }, lienzo: '#F5F4F0' },
-      fontFamily: { display: ['Manrope', 'sans-serif'], sans: ['Inter', 'sans-serif'] }
-    } } }
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            niko: {
+              rojo: '#B3122E',
+              oro: '#E8A900',
+              hielo: '#DCEFF8'
+            },
+            lienzo: '#F5F4F0'
+          },
+          fontFamily: {
+            display: ['Manrope', 'sans-serif'],
+            sans: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    };
   </script>
   <link rel="stylesheet" href="css/estilos.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 </head>
-<body class="flex min-h-screen flex-col bg-lienzo font-sans text-stone-900 antialiased">
+<body class="flex min-h-dvh flex-col bg-lienzo font-sans text-stone-900 antialiased selection:bg-niko-hielo selection:text-stone-900">
+
+  <!-- Enlace de salto para teclado y lectores de pantalla -->
+  <a
+    href="#main"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-xl focus:bg-niko-rojo focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white focus:shadow-md focus:outline-none focus:ring-2 focus:ring-niko-oro"
+  >
+    Ir al contenido principal
+  </a>
 
   <!-- NAVBAR -->
-  <header class="sticky top-0 z-30 border-b border-stone-200 bg-white/90 backdrop-blur">
-    <nav class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6" aria-label="Principal">
-      <a href="#/personas" class="flex items-center gap-2.5">
-        <span class="grid h-9 w-9 place-items-center rounded-xl bg-niko-rojo font-display text-lg font-extrabold text-white">N</span>
-        <span class="font-display text-lg font-bold tracking-tight">Nómina <span class="font-medium text-stone-500">Niko</span></span>
+  <header class="sticky top-0 z-30 border-b border-stone-200/90 bg-white/95 backdrop-blur">
+    <nav
+      class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6"
+      aria-label="Navegación principal"
+    >
+      <a
+        href="#/personas"
+        class="group flex shrink-0 items-center gap-2.5 rounded-xl py-1 pr-2 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo focus-visible:ring-offset-2"
+      >
+        <span
+          aria-hidden="true"
+          class="grid h-9 w-9 place-items-center rounded-xl bg-niko-rojo font-display text-lg font-extrabold text-white shadow-xs transition-colors group-hover:bg-[#960e26]"
+        >
+          N
+        </span>
+        <span class="font-display text-lg font-bold tracking-tight text-stone-900">
+          Nómina <span class="font-medium text-stone-600">Niko</span>
+        </span>
       </a>
-      <div class="flex gap-1 text-sm font-semibold text-stone-600">
-        <a href="#/personas" data-nav="personas" class="rounded-lg px-3 py-2 hover:bg-stone-100">Personas</a>
-        <a href="#/config" data-nav="config" class="rounded-lg px-3 py-2 hover:bg-stone-100">Configuración</a>
+
+      <div class="flex items-center gap-1.5 text-sm font-semibold text-stone-700" role="list">
+        <a
+          href="#/personas"
+          data-nav="personas"
+          class="inline-flex min-h-10 items-center whitespace-nowrap rounded-lg px-3.5 py-2 touch-manipulation transition-colors hover:bg-stone-100 hover:text-stone-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo focus-visible:ring-offset-2 aria-[current=page]:bg-niko-hielo/70 aria-[current=page]:text-stone-950"
+        >
+          Personas
+        </a>
+        <a
+          href="#/config"
+          data-nav="config"
+          class="inline-flex min-h-10 items-center whitespace-nowrap rounded-lg px-3.5 py-2 touch-manipulation transition-colors hover:bg-stone-100 hover:text-stone-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo focus-visible:ring-offset-2 aria-[current=page]:bg-niko-hielo/70 aria-[current=page]:text-stone-950"
+        >
+          Configuración
+        </a>
       </div>
     </nav>
   </header>
 
   <!-- MAIN: las vistas se cargan por AJAX (fetch) dentro de este bloque -->
-  <main id="main" class="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6"></main>
+  <main
+    id="main"
+    tabindex="-1"
+    class="mx-auto w-full max-w-6xl flex-1 px-4 py-8 focus:outline-none sm:px-6"
+  ></main>
 
   <!-- FOOTER -->
   <footer class="border-t border-stone-200 bg-white">
-    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-4 text-xs text-stone-500 sm:px-6">
-      <span>© <span id="anio"></span> Comercializadora Niko</span>
+    <div class="mx-auto flex max-w-6xl flex-col gap-1.5 px-4 py-4 text-xs text-stone-600 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <span>&copy; <span id="anio"></span> Comercializadora Niko</span>
       <span>Pagos calculados por hora trabajada según la configuración.</span>
     </div>
   </footer>
 
-  <div id="toast" class="hidden" role="status" aria-live="polite"></div>
+  <div
+    id="toast"
+    class="hidden fixed right-4 bottom-4 z-50 max-w-sm rounded-xl border border-stone-200 bg-stone-900 px-4 py-3 text-sm font-medium text-white shadow-lg"
+    role="status"
+    aria-live="polite"
+    aria-atomic="true"
+  ></div>
 
   <script type="module" src="js/app.js"></script>
 </body>
