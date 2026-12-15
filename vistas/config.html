@@ -1,0 +1,36 @@
+<section class="space-y-6">
+  <header>
+    <h1 class="font-display text-3xl font-bold tracking-tight">Configuración</h1>
+    <p class="mt-1 text-stone-600">Estos valores se aplican a todas las personas.</p>
+  </header>
+
+  <form id="form-cfg" class="space-y-8 rounded-3xl border border-stone-200 bg-white p-6">
+    <div class="grid gap-5 sm:grid-cols-3">
+      <label class="text-sm font-medium">Jornada normal (horas)
+        <span data-ayuda="Horas que equivalen a un día completo. Lo que pase de esa cifra cuenta como tiempo de más."></span>
+        <input id="c-jor" type="number" step="0.5" min="1" class="num mt-1 w-full rounded-xl border border-stone-300 px-3 py-2.5">
+      </label>
+      <label class="text-sm font-medium">Minutos de almuerzo
+        <span data-ayuda="Tiempo que se descuenta cuando la persona marcó que almorzó."></span>
+        <input id="c-alm" type="number" min="0" class="num mt-1 w-full rounded-xl border border-stone-300 px-3 py-2.5">
+      </label>
+      <label class="text-sm font-medium">Minutos de break
+        <span data-ayuda="Tiempo que se descuenta cuando la persona marcó que tomó el break."></span>
+        <input id="c-brk" type="number" min="0" class="num mt-1 w-full rounded-xl border border-stone-300 px-3 py-2.5">
+      </label>
+    </div>
+
+    <div class="space-y-3">
+      <div class="flex items-center gap-2">
+        <h2 class="font-display text-lg font-bold">Cargos y tarifa de un día completo</h2>
+        <span data-ayuda="Tarifa de la jornada normal para cada cargo. Por hora se paga: tarifa ÷ jornada normal. Ejemplo: Producción, $60.000."></span>
+      </div>
+      <div id="cargos" class="space-y-2"></div>
+      <button id="add-cargo" type="button" class="rounded-lg px-3 py-2 text-sm font-semibold text-niko-rojo hover:bg-red-50">+ Agregar cargo</button>
+    </div>
+
+    <div class="flex justify-end border-t border-stone-100 pt-6">
+      <button class="rounded-xl bg-niko-rojo px-6 py-2.5 font-semibold text-white transition hover:bg-red-800">Guardar configuración</button>
+    </div>
+  </form>
+</section>

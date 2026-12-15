@@ -1,0 +1,78 @@
+<section class="space-y-6">
+  <a href="#/personas" class="inline-flex items-center gap-1.5 text-sm font-semibold text-stone-600 hover:text-niko-rojo">
+    <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    Volver a personas
+  </a>
+
+  <div class="flex flex-wrap items-center justify-between gap-4">
+    <div class="flex items-center gap-3">
+      <span id="p-inicial" class="grid h-12 w-12 place-items-center rounded-2xl bg-niko-hielo font-display text-xl font-bold text-niko-rojo"></span>
+      <h1 id="p-titulo" class="font-display text-3xl font-bold tracking-tight"></h1>
+    </div>
+    <button id="btn-del-persona" type="button" class="rounded-lg px-3 py-2 text-sm font-semibold text-red-700 hover:bg-red-50">Eliminar persona</button>
+  </div>
+
+  <!-- Bento de resumen -->
+  <div id="bento" class="grid grid-cols-2 gap-4 lg:grid-cols-4"></div>
+
+  <!-- Alta de un día -->
+  <form id="form-dia" class="grid gap-4 rounded-3xl border border-stone-200 bg-white p-5 sm:grid-cols-2 lg:grid-cols-4">
+    <label class="text-sm font-medium">Fecha
+      <input id="d-fecha" type="date" required class="mt-1 w-full rounded-xl border border-stone-300 px-3 py-2.5">
+    </label>
+    <label class="text-sm font-medium">Cargo
+      <span data-ayuda="El cargo define la tarifa del día. Los cargos y sus tarifas se editan en Configuración."></span>
+      <select id="p-cargo" class="mt-1 w-full rounded-xl border border-stone-300 px-3 py-2.5"></select>
+    </label>
+    <label class="text-sm font-medium">Entrada
+      <input id="d-ent" type="time" required class="mt-1 w-full rounded-xl border border-stone-300 px-3 py-2.5">
+    </label>
+    <label class="text-sm font-medium">Salida
+      <input id="d-sal" type="time" required class="mt-1 w-full rounded-xl border border-stone-300 px-3 py-2.5">
+    </label>
+    <div class="flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium sm:col-span-2 lg:col-span-2">
+      <label class="flex items-center gap-2">
+        <input id="d-alm" type="checkbox" checked class="h-4 w-4 accent-[#B3122E]">
+        <span id="t-alm">Sí almorzó</span>
+        <span data-ayuda="Si está marcado, se descuentan los minutos de almuerzo de la configuración."></span>
+      </label>
+      <label class="flex items-center gap-2">
+        <input id="d-brk" type="checkbox" class="h-4 w-4 accent-[#B3122E]">
+        <span id="t-brk">No tomó break</span>
+        <span data-ayuda="Si está marcado, se descuentan los minutos de break de la configuración."></span>
+      </label>
+    </div>
+    <label class="text-sm font-medium">Préstamo
+      <span data-ayuda="Dinero prestado a la persona ese día. Se descuenta del pago neto."></span>
+      <input id="d-pre" type="number" min="0" value="0" class="num mt-1 w-full rounded-xl border border-stone-300 px-3 py-2.5">
+    </label>
+    <div class="flex items-end sm:col-span-2 lg:col-span-4 lg:justify-end">
+      <button class="w-full rounded-xl bg-niko-rojo px-6 py-2.5 font-semibold text-white transition hover:bg-red-800 sm:w-auto">Agregar día</button>
+    </div>
+  </form>
+
+  <!-- Nómina -->
+  <div class="overflow-x-auto rounded-3xl border border-stone-200 bg-white">
+    <table class="w-full min-w-[1100px] text-sm">
+      <thead class="bg-stone-50 text-left text-stone-600">
+        <tr>
+          <th class="p-3 font-semibold">Fecha</th>
+          <th class="font-semibold">Cargo</th>
+          <th class="font-semibold">Entrada</th>
+          <th class="font-semibold">Salida</th>
+          <th class="text-center font-semibold">Almuerzo <span data-ayuda="Marcado: se descontó el tiempo de almuerzo."></span></th>
+          <th class="text-center font-semibold">Break <span data-ayuda="Marcado: se descontó el tiempo de break."></span></th>
+          <th class="font-semibold">Trabajado <span data-ayuda="Tiempo real menos almuerzo y break marcados."></span></th>
+          <th class="font-semibold">Normal <span data-ayuda="Horas dentro de la jornada normal de la configuración."></span></th>
+          <th class="font-semibold">De más <span data-ayuda="Horas por encima de la jornada normal. Se pagan a la misma tarifa por hora, sin recargo."></span></th>
+          <th class="font-semibold">Pago</th>
+          <th class="font-semibold">Préstamo</th>
+          <th class="font-semibold">Neto</th>
+          <th class="text-center font-semibold">Pagado <span data-ayuda="Marca el día cuando ya se le pagó a la persona."></span></th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+</section>

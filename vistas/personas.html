@@ -1,0 +1,16 @@
+<section class="space-y-6">
+  <header>
+    <h1 class="font-display text-3xl font-bold tracking-tight">Personas</h1>
+    <p class="mt-1 text-stone-600">Cada persona tiene su propia nómina con los días trabajados.</p>
+  </header>
+
+  <form id="form-persona" class="flex flex-wrap items-end gap-3 rounded-2xl border border-stone-200 bg-white p-4">
+    <label class="min-w-[240px] flex-1 text-sm font-medium">Nombre completo
+      <input id="p-nombre" required autocomplete="off"
+             class="mt-1 w-full rounded-xl border border-stone-300 px-3 py-2.5 focus:border-niko-rojo focus:outline-none focus:ring-2 focus:ring-niko-rojo/20">
+    </label>
+    <button class="rounded-xl bg-niko-rojo px-5 py-2.5 font-semibold text-white transition hover:bg-red-800">Agregar persona</button>
+  </form>
+
+  <div id="lista" class="grid gap-4 md:grid-cols-3"></div>
+</section>
