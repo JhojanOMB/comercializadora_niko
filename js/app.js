@@ -195,7 +195,7 @@ async function pintarPersonas(turno = navegacion) {
   const tarjeta = ({ p, r }, i) => `
     <a href="#/persona/${esc(p.id)}" class="group flex min-h-32 flex-col justify-between gap-6 rounded-3xl border border-stone-200 bg-white p-5 touch-manipulation transition-colors hover:border-niko-rojo focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo focus-visible:ring-offset-2 ${i === 0 ? "md:col-span-2" : ""}">
       <div class="flex items-center gap-3">
-        <span aria-hidden="true" class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-niko-hielo font-display font-bold text-niko-rojo">${esc(p.nombre.charAt(0).toUpperCase())}</span>
+        <span aria-hidden="true" class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-niko-hielo font-display font-bold text-niko-rojo">${esc((p.nombre || "?").charAt(0).toUpperCase())}</span>
         <h2 class="font-display text-lg font-bold text-stone-900">${esc(p.nombre)}</h2>
       </div>
       <div class="flex items-end justify-between gap-4">
@@ -227,6 +227,53 @@ function sincronizarEtiquetas() {
   if (brkCheck && brkLbl) brkLbl.textContent = brkCheck.checked ? "Sí tomó break" : "No tomó break";
 }
 
+function configurarEdicionNombre(pid, persona) {
+  const btnEditar = $("#btn-editar-nombre");
+  const formEditar = $("#form-editar-nombre");
+  const inputNombre = $("#input-nombre-persona");
+  const btnCancelar = $("#btn-cancelar-nombre");
+
+  if (!btnEditar || !formEditar || !inputNombre) return;
+
+  const cerrarEdicion = () => {
+    inputNombre.value = persona.nombre || "";
+    formEditar.classList.add("hidden");
+  };
+
+  btnEditar.onclick = () => {
+    inputNombre.value = persona.nombre || "";
+    formEditar.classList.remove("hidden");
+    inputNombre.focus();
+    inputNombre.select();
+  };
+
+  if (btnCancelar) {
+    btnCancelar.onclick = cerrarEdicion;
+  }
+
+  formEditar.onsubmit = e => {
+    e.preventDefault();
+    const nuevoNombre = (inputNombre.value || "").trim();
+    if (!nuevoNombre) {
+      inputNombre.focus();
+      return aviso("Escribe un nombre válido.", true);
+    }
+    if (nuevoNombre === persona.nombre) {
+      cerrarEdicion();
+      return;
+    }
+    accion(async () => {
+      await D.actualizarPersona(pid, nuevoNombre);
+      persona.nombre = nuevoNombre;
+      const titulo = $("#p-titulo");
+      const inicial = $("#p-inicial");
+      if (titulo) titulo.textContent = nuevoNombre;
+      if (inicial) inicial.textContent = nuevoNombre.charAt(0).toUpperCase();
+      cerrarEdicion();
+    }, "Nombre actualizado", formEditar);
+  };
+}
+
 async function pintarPersona(pid, turno = navegacion) {
   const p = await D.obtenerPersona(pid);
   if (turno !== navegacion) return;
@@ -236,7 +283,7 @@ async function pintarPersona(pid, turno = navegacion) {
   }
 
   $("#p-titulo").textContent = p.nombre;
-  $("#p-inicial").textContent = p.nombre.charAt(0).toUpperCase();
+  $("#p-inicial").textContent = (p.nombre || "?").charAt(0).toUpperCase();
   $("#p-cargo").innerHTML = CFG.cargos.map(c =>
     `<option value="${esc(c.id)}">${esc(c.nombre)}</option>`
   ).join("");
@@ -244,6 +291,8 @@ async function pintarPersona(pid, turno = navegacion) {
   $("#d-alm").onchange = sincronizarEtiquetas;
   $("#d-brk").onchange = sincronizarEtiquetas;
   sincronizarEtiquetas();
+
+  configurarEdicionNombre(pid, p);
 
   const btnDel = $("#btn-del-persona");
   if (btnDel) {

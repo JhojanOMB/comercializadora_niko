@@ -26,7 +26,9 @@ export async function obtenerPersona(pid) {
   const d = await personas().doc(pid).get();
   return d.exists ? conId(d) : null;
 }
-export const crearPersona = nombre => personas().add({ nombre });
+export const crearPersona = nombre => personas().add({ nombre: String(nombre ?? "").trim() });
+export const actualizarPersona = (pid, nombre) =>
+  personas().doc(pid).update({ nombre: String(nombre ?? "").trim() });
 
 export async function eliminarPersona(pid) {
   const dias = (await nomina(pid).get()).docs;
