@@ -1,78 +1,251 @@
 <section class="space-y-6">
-  <a href="#/personas" class="inline-flex items-center gap-1.5 text-sm font-semibold text-stone-600 hover:text-niko-rojo">
-    <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
-    Volver a personas
-  </a>
-
-  <div class="flex flex-wrap items-center justify-between gap-4">
-    <div class="flex items-center gap-3">
-      <span id="p-inicial" class="grid h-12 w-12 place-items-center rounded-2xl bg-niko-hielo font-display text-xl font-bold text-niko-rojo"></span>
-      <h1 id="p-titulo" class="font-display text-3xl font-bold tracking-tight"></h1>
-    </div>
-    <button id="btn-del-persona" type="button" class="rounded-lg px-3 py-2 text-sm font-semibold text-red-700 hover:bg-red-50">Eliminar persona</button>
+  <!-- 1. Retorno -->
+  <div class="flex items-center justify-between">
+    <a
+      href="#/personas"
+      class="inline-flex min-h-10 items-center gap-2 rounded-xl px-2.5 py-1.5 text-sm font-semibold text-stone-700 touch-manipulation transition-colors hover:bg-white hover:text-niko-rojo focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo"
+    >
+      <svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M15 6l-6 6 6 6" />
+      </svg>
+      <span>Volver a personas</span>
+    </a>
   </div>
 
-  <!-- Bento de resumen -->
-  <div id="bento" class="grid grid-cols-2 gap-4 lg:grid-cols-4"></div>
+  <!-- 2. Perfil y acciones sobre la persona -->
+  <header class="rounded-3xl border border-stone-200 bg-white p-4 shadow-2xs sm:p-6">
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div class="flex min-w-0 items-center gap-3.5">
+        <span
+          id="p-inicial"
+          aria-hidden="true"
+          class="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-niko-hielo font-display text-xl font-extrabold text-niko-rojo sm:h-14 sm:w-14 sm:text-2xl"
+        ></span>
+        <div class="min-w-0">
+          <p class="text-xs font-semibold uppercase tracking-wider text-stone-500">
+            Registro de nómina
+          </p>
+          <h1 id="p-titulo" class="truncate font-display text-2xl font-bold tracking-tight text-stone-900 sm:text-3xl"></h1>
+        </div>
+      </div>
 
-  <!-- Alta de un día -->
-  <form id="form-dia" class="grid gap-4 rounded-3xl border border-stone-200 bg-white p-5 sm:grid-cols-2 lg:grid-cols-4">
-    <label class="text-sm font-medium">Fecha
-      <input id="d-fecha" type="date" required class="mt-1 w-full rounded-xl border border-stone-300 px-3 py-2.5">
-    </label>
-    <label class="text-sm font-medium">Cargo
-      <span data-ayuda="El cargo define la tarifa del día. Los cargos y sus tarifas se editan en Configuración."></span>
-      <select id="p-cargo" class="mt-1 w-full rounded-xl border border-stone-300 px-3 py-2.5"></select>
-    </label>
-    <label class="text-sm font-medium">Entrada
-      <input id="d-ent" type="time" required class="mt-1 w-full rounded-xl border border-stone-300 px-3 py-2.5">
-    </label>
-    <label class="text-sm font-medium">Salida
-      <input id="d-sal" type="time" required class="mt-1 w-full rounded-xl border border-stone-300 px-3 py-2.5">
-    </label>
-    <div class="flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium sm:col-span-2 lg:col-span-2">
-      <label class="flex items-center gap-2">
-        <input id="d-alm" type="checkbox" checked class="h-4 w-4 accent-[#B3122E]">
-        <span id="t-alm">Sí almorzó</span>
-        <span data-ayuda="Si está marcado, se descuentan los minutos de almuerzo de la configuración."></span>
+      <div class="grid grid-cols-2 gap-2 sm:flex sm:items-center">
+        <button
+          id="btn-editar-nombre"
+          type="button"
+          class="inline-flex min-h-10 items-center justify-center rounded-xl border border-stone-300 bg-white px-4 py-2 text-sm font-semibold text-stone-800 touch-manipulation transition-colors hover:border-stone-400 hover:bg-stone-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo"
+        >
+          Editar nombre
+        </button>
+        <button
+          id="btn-del-persona"
+          type="button"
+          class="inline-flex min-h-10 items-center justify-center rounded-xl border border-red-200/80 bg-red-50/50 px-4 py-2 text-sm font-semibold text-red-700 touch-manipulation transition-colors hover:bg-red-100/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600"
+        >
+          Eliminar persona
+        </button>
+      </div>
+    </div>
+
+    <form
+      id="form-editar-nombre"
+      class="hidden flex-col gap-2.5 border-t border-stone-100 pt-4 sm:mt-4 sm:flex-row sm:items-center"
+    >
+      <label for="input-nombre-persona" class="sr-only">Nuevo nombre de la persona</label>
+      <input
+        id="input-nombre-persona"
+        type="text"
+        required
+        autocomplete="off"
+        placeholder="Nombre completo"
+        class="min-h-11 flex-1 rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-base text-stone-900 touch-manipulation transition-colors focus:border-niko-rojo focus:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo/30 sm:text-sm"
+      >
+      <div class="flex items-center gap-2">
+        <button
+          type="submit"
+          class="inline-flex min-h-11 flex-1 items-center justify-center rounded-xl bg-niko-rojo px-4 py-2 text-sm font-semibold text-white touch-manipulation transition-colors hover:bg-[#960e26] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo disabled:opacity-60 sm:flex-initial"
+        >
+          Guardar nombre
+        </button>
+        <button
+          id="btn-cancelar-nombre"
+          type="button"
+          class="inline-flex min-h-11 items-center justify-center rounded-xl border border-stone-300 bg-white px-3.5 py-2 text-sm font-semibold text-stone-700 touch-manipulation transition-colors hover:bg-stone-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-400"
+        >
+          Cancelar
+        </button>
+      </div>
+    </form>
+  </header>
+
+  <!-- 3. Indicadores de resumen -->
+  <section aria-label="Resumen de nómina">
+    <div id="bento" class="grid grid-cols-2 gap-3.5 sm:gap-4 lg:grid-cols-4"></div>
+  </section>
+
+  <!-- 4. Registro de nuevo día trabajado -->
+  <form
+    id="form-dia"
+    class="space-y-5 rounded-3xl border border-stone-200 bg-white p-4 shadow-2xs sm:p-6"
+  >
+    <div class="flex flex-col gap-1 border-b border-stone-100 pb-3.5 sm:flex-row sm:items-center sm:justify-between">
+      <div>
+        <h2 class="font-display text-lg font-bold text-stone-900">Registrar día trabajado</h2>
+        <p class="text-xs text-stone-600 sm:text-sm">
+          Completa fecha, cargo y horario; marca pausas o préstamos si aplican.
+        </p>
+      </div>
+    </div>
+
+    <!-- Grupo A: Fecha, cargo y horario -->
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <label for="d-fecha" class="text-sm font-medium text-stone-800">
+        <span>Fecha</span>
+        <input
+          id="d-fecha"
+          type="date"
+          required
+          class="mt-1.5 min-h-11 w-full rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-base text-stone-900 touch-manipulation transition-colors focus:border-niko-rojo focus:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo/30 sm:text-sm"
+        >
       </label>
-      <label class="flex items-center gap-2">
-        <input id="d-brk" type="checkbox" class="h-4 w-4 accent-[#B3122E]">
-        <span id="t-brk">No tomó break</span>
-        <span data-ayuda="Si está marcado, se descuentan los minutos de break de la configuración."></span>
+
+      <label for="p-cargo" class="text-sm font-medium text-stone-800">
+        <span class="inline-flex items-center">
+          Cargo
+          <span data-ayuda="El cargo define la tarifa del día. Los cargos y sus tarifas se editan en Configuración."></span>
+        </span>
+        <select
+          id="p-cargo"
+          class="mt-1.5 min-h-11 w-full rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-base text-stone-900 touch-manipulation transition-colors focus:border-niko-rojo focus:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo/30 sm:text-sm"
+        ></select>
+      </label>
+
+      <label for="d-ent" class="text-sm font-medium text-stone-800">
+        <span>Entrada</span>
+        <input
+          id="d-ent"
+          type="time"
+          required
+          class="mt-1.5 min-h-11 w-full rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-base text-stone-900 touch-manipulation transition-colors focus:border-niko-rojo focus:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo/30 sm:text-sm"
+        >
+      </label>
+
+      <label for="d-sal" class="text-sm font-medium text-stone-800">
+        <span>Salida</span>
+        <input
+          id="d-sal"
+          type="time"
+          required
+          class="mt-1.5 min-h-11 w-full rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-base text-stone-900 touch-manipulation transition-colors focus:border-niko-rojo focus:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo/30 sm:text-sm"
+        >
       </label>
     </div>
-    <label class="text-sm font-medium">Préstamo
-      <span data-ayuda="Dinero prestado a la persona ese día. Se descuenta del pago neto."></span>
-      <input id="d-pre" type="number" min="0" value="0" class="num mt-1 w-full rounded-xl border border-stone-300 px-3 py-2.5">
-    </label>
-    <div class="flex items-end sm:col-span-2 lg:col-span-4 lg:justify-end">
-      <button class="w-full rounded-xl bg-niko-rojo px-6 py-2.5 font-semibold text-white transition hover:bg-red-800 sm:w-auto">Agregar día</button>
+
+    <!-- Grupo B: Pausas, préstamo y guardar -->
+    <div class="grid grid-cols-1 gap-4 border-t border-stone-100 pt-4 sm:grid-cols-2 lg:grid-cols-12 lg:items-end">
+      <div class="space-y-1.5 lg:col-span-7">
+        <span class="block text-sm font-medium text-stone-800">Descuentos de pausa</span>
+        <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+          <div class="flex min-h-11 items-center justify-between rounded-xl border border-stone-200 bg-stone-50 px-3.5 py-2">
+            <label for="d-alm" class="inline-flex flex-1 cursor-pointer items-center gap-2.5 text-sm font-medium text-stone-800 touch-manipulation">
+              <input id="d-alm" type="checkbox" checked class="h-4 w-4 accent-[#B3122E] focus-visible:ring-2 focus-visible:ring-niko-rojo">
+              <span id="t-alm">Sí almorzó</span>
+            </label>
+            <span data-ayuda="Si está marcado, se descuentan los minutos de almuerzo de la configuración."></span>
+          </div>
+
+          <div class="flex min-h-11 items-center justify-between rounded-xl border border-stone-200 bg-stone-50 px-3.5 py-2">
+            <label for="d-brk" class="inline-flex flex-1 cursor-pointer items-center gap-2.5 text-sm font-medium text-stone-800 touch-manipulation">
+              <input id="d-brk" type="checkbox" class="h-4 w-4 accent-[#B3122E] focus-visible:ring-2 focus-visible:ring-niko-rojo">
+              <span id="t-brk">No tomó break</span>
+            </label>
+            <span data-ayuda="Si está marcado, se descuentan los minutos de break de la configuración."></span>
+          </div>
+        </div>
+      </div>
+
+      <label for="d-pre" class="text-sm font-medium text-stone-800 lg:col-span-3">
+        <span class="inline-flex items-center">
+          Préstamo (COP)
+          <span data-ayuda="Dinero prestado a la persona ese día. Se descuenta del pago neto."></span>
+        </span>
+        <input
+          id="d-pre"
+          type="number"
+          inputmode="numeric"
+          min="0"
+          step="100"
+          value="0"
+          class="num mt-1.5 min-h-11 w-full rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-base text-stone-900 touch-manipulation transition-colors focus:border-niko-rojo focus:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo/30 sm:text-sm"
+        >
+      </label>
+
+      <div class="sm:col-span-2 lg:col-span-2">
+        <button
+          type="submit"
+          class="inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-niko-rojo px-5 py-2.5 text-sm font-semibold text-white touch-manipulation transition-colors hover:bg-[#960e26] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo focus-visible:ring-offset-2 disabled:opacity-60"
+        >
+          Agregar día
+        </button>
+      </div>
     </div>
   </form>
 
-  <!-- Nómina -->
-  <div class="overflow-x-auto rounded-3xl border border-stone-200 bg-white">
-    <table class="w-full min-w-[1100px] text-sm">
-      <thead class="bg-stone-50 text-left text-stone-600">
-        <tr>
-          <th class="p-3 font-semibold">Fecha</th>
-          <th class="font-semibold">Cargo</th>
-          <th class="font-semibold">Entrada</th>
-          <th class="font-semibold">Salida</th>
-          <th class="text-center font-semibold">Almuerzo <span data-ayuda="Marcado: se descontó el tiempo de almuerzo."></span></th>
-          <th class="text-center font-semibold">Break <span data-ayuda="Marcado: se descontó el tiempo de break."></span></th>
-          <th class="font-semibold">Trabajado <span data-ayuda="Tiempo real menos almuerzo y break marcados."></span></th>
-          <th class="font-semibold">Normal <span data-ayuda="Horas dentro de la jornada normal de la configuración."></span></th>
-          <th class="font-semibold">De más <span data-ayuda="Horas por encima de la jornada normal. Se pagan a la misma tarifa por hora, sin recargo."></span></th>
-          <th class="font-semibold">Pago</th>
-          <th class="font-semibold">Préstamo</th>
-          <th class="font-semibold">Neto</th>
-          <th class="text-center font-semibold">Pagado <span data-ayuda="Marca el día cuando ya se le pagó a la persona."></span></th>
-          <th></th>
-        </tr>
-      </thead>
-      <tbody id="tbody"></tbody>
-    </table>
-  </div>
+  <!-- 5. Detalle diario de nómina -->
+  <section aria-label="Detalle de días trabajados" class="space-y-2.5">
+    <div class="flex items-center justify-between px-1">
+      <h2 class="font-display text-lg font-bold text-stone-900">Días registrados</h2>
+      <span class="text-xs text-stone-500 md:hidden">Desliza horizontalmente para ver todas las columnas</span>
+    </div>
+
+    <div class="overflow-x-auto rounded-3xl border border-stone-200 bg-white shadow-2xs">
+      <table class="w-full min-w-[1160px] border-collapse text-sm">
+        <thead class="border-b border-stone-200 bg-stone-50 text-left text-xs font-semibold uppercase tracking-wide text-stone-700">
+          <tr>
+            <th scope="col" class="px-3.5 py-3">Fecha</th>
+            <th scope="col" class="px-3.5 py-3">Cargo</th>
+            <th scope="col" class="px-3.5 py-3">Entrada</th>
+            <th scope="col" class="border-r border-stone-200/80 px-3.5 py-3">Salida</th>
+
+            <th scope="col" class="px-3 py-3 text-center">
+              Almuerzo
+              <span data-ayuda="Marcado: se descontó el tiempo de almuerzo."></span>
+            </th>
+            <th scope="col" class="border-r border-stone-200/80 px-3 py-3 text-center">
+              Break
+              <span data-ayuda="Marcado: se descontó el tiempo de break."></span>
+            </th>
+
+            <th scope="col" class="px-3 py-3">
+              Trabajado
+              <span data-ayuda="Tiempo real menos almuerzo y break marcados."></span>
+            </th>
+            <th scope="col" class="px-3 py-3">
+              Normal
+              <span data-ayuda="Horas dentro de la jornada normal de la configuración."></span>
+            </th>
+            <th scope="col" class="border-r border-stone-200/80 px-3 py-3">
+              De más
+              <span data-ayuda="Horas por encima de la jornada normal. Se pagan a la misma tarifa por hora, sin recargo."></span>
+            </th>
+
+            <th scope="col" class="px-3 py-3">Pago</th>
+            <th scope="col" class="px-3 py-3">Préstamo</th>
+            <th scope="col" class="border-r border-stone-200/80 bg-niko-hielo/50 px-3.5 py-3 text-stone-900">
+              Neto
+            </th>
+
+            <th scope="col" class="px-3 py-3 text-center">
+              Pagado
+              <span data-ayuda="Marca el día cuando ya se le pagó a la persona."></span>
+            </th>
+            <th scope="col" class="px-3 py-3 text-right">
+              <span class="sr-only">Acciones</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody id="tbody" class="divide-y divide-stone-100"></tbody>
+      </table>
+    </div>
+  </section>
 </section>

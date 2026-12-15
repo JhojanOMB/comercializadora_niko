@@ -1,36 +1,66 @@
 /* Complementa Tailwind: solo lo que no se resuelve con utilidades. */
 
-details > summary::-webkit-details-marker { display: none; }
+details > summary::-webkit-details-marker {
+  display: none;
+}
 
+/* Enlace activo en navegación superior (escritorio) */
 [data-nav][aria-current="page"] {
   background: #F5F4F0;
   color: #B3122E;
 }
 
-.num { font-variant-numeric: tabular-nums; }
+/* Enlace activo en barra inferior flotante (móvil) */
+nav[aria-label="Navegación móvil"] [data-nav][aria-current="page"] {
+  background: #B3122E;
+  color: #FFFFFF;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
 
 :focus-visible {
   outline: 2px solid #B3122E;
   outline-offset: 2px;
 }
 
-input[type="time"], input[type="date"] { color-scheme: light; }
+input[type="time"],
+input[type="date"] {
+  color-scheme: light;
+}
 
+/* Avisos flotantes (por encima de la barra inferior en móvil) */
 #toast {
   position: fixed;
-  right: 1.25rem;
-  bottom: 1.25rem;
+  right: 1rem;
+  bottom: 5.5rem;
   z-index: 50;
+  max-width: min(24rem, calc(100vw - 2rem));
   border-radius: 0.75rem;
   padding: 0.75rem 1rem;
   font-size: 0.875rem;
   font-weight: 600;
-  color: #fff;
+  line-height: 1.35;
+  color: #FFFFFF;
   background: #1C1917;
   box-shadow: 0 10px 30px -10px rgb(0 0 0 / 0.35);
 }
-#toast.error { background: #991B1B; }
-#toast.hidden { display: none; }
+
+#toast.error {
+  background: #991B1B;
+}
+
+#toast.hidden {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  #toast {
+    right: 1.25rem;
+    bottom: 1.25rem;
+  }
+}
 
 /* ---------- Skeleton y estado de carga ---------- */
 .skeleton {
@@ -39,13 +69,33 @@ input[type="time"], input[type="date"] { color-scheme: light; }
   background-size: 400% 100%;
   animation: shimmer 1.4s ease infinite;
 }
+
 @keyframes shimmer {
-  0% { background-position: 100% 50%; }
-  100% { background-position: 0 50%; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .skeleton { animation: none; }
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0 50%;
+  }
 }
 
 /* Mientras se guarda, el formulario queda bloqueado */
-form[aria-busy="true"] button { opacity: 0.6; cursor: progress; }
+form[aria-busy="true"] button,
+form[aria-busy="true"] input[type="submit"] {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
