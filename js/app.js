@@ -361,9 +361,25 @@ async function pintarPersona(pid, turno = navegacion) {
         $("#d-fecha").value = hoy();
         sincronizarEtiquetas();
         await pintarNomina(pid, navegacion);
+        modal?.close();
       }, "Día agregado", form);
     };
   }
+
+  const modal = $("#modal-dia");
+  const abrirModal = () => {
+    if (!modal) return;
+    $("#form-dia")?.reset();
+    $("#d-fecha").value = hoy();
+    sincronizarEtiquetas();
+    modal.showModal();
+    $("#d-ent")?.focus();
+  };
+  const cerrarModal = () => modal?.close();
+
+  $("#btn-abrir-modal-dia")?.addEventListener("click", abrirModal);
+  $("#btn-cerrar-modal-dia")?.addEventListener("click", cerrarModal);
+  $("#btn-cancelar-modal-dia")?.addEventListener("click", cerrarModal);
 
   await pintarNomina(pid, turno);
 }
