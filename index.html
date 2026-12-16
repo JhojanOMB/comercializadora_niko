@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <link rel="icon" type="image/png" href="media/logo/panadero.ico">
+  <link rel="icon" type="image/png" href="media/logo/logo.ico">
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -48,39 +48,36 @@
   </a>
 
   <!-- HEADER SUPERIOR -->
-  <header class="sticky top-0 z-30 border-b border-stone-200/90 bg-white/95 backdrop-blur">
+  <header class="sticky top-0 z-30 border-b border-stone-200/60 bg-white/80 backdrop-blur-md shadow-sm">
     <nav
       class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6"
       aria-label="Navegación principal"
     >
-      <a
-        href="#/personas"
-        class="group flex shrink-0 items-center gap-2.5 rounded-xl py-1 pr-2 touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo focus-visible:ring-offset-2"
-      >
-        <span
-          aria-hidden="true"
-          class="grid h-9 w-9 place-items-center rounded-xl bg-niko-rojo font-display text-lg font-extrabold text-white shadow-xs transition-colors group-hover:bg-[#960e26]"
+      <div class="flex shrink-0 items-center gap-2.5">
+        <img
+          src="media/logo/logo.ico"
+          alt="Logo de Comercializadora Niko"
+          class="h-14 w-14  object-cover transition-colors hover:border-niko-rojo/30"
         >
-          N
-        </span>
-        <span class="font-display text-lg font-bold tracking-tight text-stone-900">
-          Nómina <span class="font-medium text-stone-600">Niko</span>
-        </span>
-      </a>
+        <a href="#/" class="flex items-center gap-1">
+          <span class="font-display text-lg font-bold tracking-tight text-stone-900">Nómina</span>
+          <span class="font-medium text-stone-500 text-sm tracking-tight">Niko</span>
+        </a>
+      </div>
 
       <!-- Enlaces en escritorio -->
-      <div class="hidden items-center gap-1.5 text-sm font-semibold text-stone-700 md:flex">
+      <div class="hidden items-center gap-1 text-sm font-semibold text-stone-700 md:flex">
         <a
           href="#/personas"
           data-nav="personas"
-          class="inline-flex min-h-10 items-center whitespace-nowrap rounded-xl px-3.5 py-2 touch-manipulation transition-colors hover:bg-stone-100 hover:text-stone-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo focus-visible:ring-offset-2 aria-[current=page]:bg-niko-hielo/80 aria-[current=page]:text-stone-950"
+          class="inline-flex min-h-9 items-center whitespace-nowrap rounded-xl px-3 py-1.5 touch-manipulation transition-colors duration-200 hover:bg-stone-100 hover:text-stone-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo/30 focus-visible:ring-offset-2 aria-[current=page]:bg-niko-rojo/10 aria-[current=page]:text-niko-rojo"
         >
           Personas
         </a>
         <a
           href="#/config"
           data-nav="config"
-          class="inline-flex min-h-10 items-center whitespace-nowrap rounded-xl px-3.5 py-2 touch-manipulation transition-colors hover:bg-stone-100 hover:text-stone-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo focus-visible:ring-offset-2 aria-[current=page]:bg-niko-hielo/80 aria-[current=page]:text-stone-950"
+          class="inline-flex min-h-9 items-center whitespace-nowrap rounded-xl px-3 py-1.5 touch-manipulation transition-colors duration-200 hover:bg-stone-100 hover:text-stone-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo/30 focus-visible:ring-offset-2 aria-[current=page]:bg-niko-rojo/10 aria-[current=page]:text-niko-rojo"
         >
           Configuración
         </a>
@@ -106,32 +103,32 @@
   <!-- BARRA INFERIOR FLOTANTE PARA MÓVILES -->
   <nav
     aria-label="Navegación móvil"
-    class="fixed inset-x-4 bottom-3 z-40 mx-auto max-w-md rounded-2xl border border-stone-200/90 bg-white/95 p-1.5 shadow-xl backdrop-blur md:hidden"
+    class="fixed inset-x-4 bottom-3 z-40 mx-auto max-w-md rounded-2xl border border-stone-200/60 bg-white/80 p-1 shadow-md backdrop-blur-md md:hidden"
   >
-    <div class="grid grid-cols-2 gap-1.5">
+    <div class="grid grid-cols-2 gap-1">
       <a
         href="#/personas"
         data-nav="personas"
-        class="flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-xl px-3 py-1.5 text-xs font-semibold text-stone-600 touch-manipulation transition-colors hover:bg-stone-100 hover:text-stone-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo aria-[current=page]:bg-niko-rojo aria-[current=page]:text-white aria-[current=page]:shadow-xs"
+        class="flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-xl px-3 py-1 text-xs font-semibold text-stone-600 touch-manipulation transition-colors duration-200 hover:bg-stone-100 hover:text-stone-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo/30 aria-[current=page]:bg-niko-rojo/10 aria-[current=page]:text-niko-rojo"
       >
-        <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-          <circle cx="9" cy="7" r="4" />
-          <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
-          <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-        </svg>
+        <img
+          src="media/logo/logo.ico"
+          alt="Personas"
+          class="h-5 w-5 rounded bg-stone-100 object-cover"
+        >
         <span>Personas</span>
       </a>
 
       <a
         href="#/config"
         data-nav="config"
-        class="flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-xl px-3 py-1.5 text-xs font-semibold text-stone-600 touch-manipulation transition-colors hover:bg-stone-100 hover:text-stone-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo aria-[current=page]:bg-niko-rojo aria-[current=page]:text-white aria-[current=page]:shadow-xs"
+        class="flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-xl px-3 py-1 text-xs font-semibold text-stone-600 touch-manipulation transition-colors duration-200 hover:bg-stone-100 hover:text-stone-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo/30 aria-[current=page]:bg-niko-rojo/10 aria-[current=page]:text-niko-rojo"
       >
-        <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
-          <circle cx="12" cy="12" r="3" />
-        </svg>
+        <img
+          src="media/logo/logo.ico"
+          alt="Configuración"
+          class="h-5 w-5 rounded bg-stone-100 object-cover"
+        >
         <span>Configuración</span>
       </a>
     </div>

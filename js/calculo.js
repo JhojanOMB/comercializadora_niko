@@ -29,8 +29,15 @@ export function calcDia(d, cfg) {
   let mins = sal - ent;
   if (mins < 0) mins += 1440;                       // turno que pasa de medianoche
 
-  const descanso = (d.almuerzo ? cfg.almuerzo : 0) + (d.break ? cfg.break : 0);
-  const trab = Math.max(0, mins - descanso);
+  // Almuerzo siempre se descuenta si se tomó.
+  const tomoBreak = d.break === true;
+  const breakMin = Number(d.breakMin || 0);
+  // Break: si se tomó, se descuenta. Si NO se tomó, se agregan esos minutos como tiempo a pagar.
+  const descanso = Number(d.almuerzoMin || 0) + (tomoBreak ? breakMin : 0);
+  let trab = Math.max(0, mins - descanso);
+  if (!tomoBreak && breakMin > 0) {
+    trab += breakMin; // Los minutos de break no tomado se pagan como tiempo extra
+  }
   const jornada = cfg.jornada * 60;
 
   const encontrado = cfg.cargos.find(c => c.id === d.cargoId);

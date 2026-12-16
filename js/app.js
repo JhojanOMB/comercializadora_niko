@@ -17,6 +17,9 @@ const SVG = d => `<svg viewBox="0 0 24 24" class="h-4 w-4 shrink-0" fill="none" 
 const ICON_TRASH = SVG("M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13");
 
 let CFG = structuredClone(DEF);
+let filtroTexto = "";
+let filtroEstado = "todos";
+let filasNomina = [];
 
 /* Skeletons: bloques grises con brillo mientras llegan los datos */
 const SK = (cls = "") => `<div class="skeleton max-w-full ${cls}" aria-hidden="true"></div>`;
@@ -217,7 +220,7 @@ async function pintarPersonas(turno = navegacion) {
   if (turno !== navegacion) return;
 
   const tarjeta = ({ p, r }, i) => `
-    <a href="#/persona/${esc(p.id)}" class="group flex min-h-32 min-w-0 flex-col justify-between gap-6 rounded-3xl border border-stone-200 bg-white p-5 touch-manipulation transition-colors duration-200 hover:border-niko-rojo focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo focus-visible:ring-offset-2 ${i === 0 ? "md:col-span-2" : ""}">
+    <a href="#/persona/${esc(p.id)}" class="group flex min-h-32 min-w-0 flex-col justify-between gap-6 rounded-3xl border border-stone-200 glass p-5 touch-manipulation transition-colors duration-200 hover:border-niko-rojo focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo focus-visible:ring-offset-2 ${i === 0 ? "md:col-span-2" : ""}">
       <div class="flex min-w-0 items-center gap-3">
         <span aria-hidden="true" class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-niko-hielo font-display font-bold text-niko-rojo">${esc((p.nombre || "?").charAt(0).toUpperCase())}</span>
         <h2 class="min-w-0 truncate font-display text-lg font-bold text-stone-900">${esc(p.nombre)}</h2>
@@ -245,11 +248,42 @@ async function pintarPersonas(turno = navegacion) {
 /* ---------- Nómina de una persona ---------- */
 function sincronizarEtiquetas() {
   const almCheck = $("#d-alm");
+  const almInput = $("#d-alm-min");
+  const almBadge = $("#alm-min-badge");
+  const almAsk = $("#alm-ask");
   const brkCheck = $("#d-brk");
-  const almLbl = $("#t-alm");
-  const brkLbl = $("#t-brk");
-  if (almCheck && almLbl) almLbl.textContent = almCheck.checked ? "Sí almorzó" : "No almorzó";
-  if (brkCheck && brkLbl) brkLbl.textContent = brkCheck.checked ? "Sí tomó break" : "No tomó break";
+  const brkInput = $("#d-brk-min");
+  const brkBadge = $("#brk-min-badge");
+  const brkAsk = $("#brk-ask");
+
+  if (almCheck && almInput && almBadge && almAsk) {
+    if (!almCheck.checked) {
+      almInput.value = "0";
+      almInput.disabled = true;
+      almInput.classList.add("bg-stone-100", "opacity-70", "cursor-not-allowed");
+      almAsk.classList.add("hidden");
+      almBadge.textContent = "0 min";
+    } else {
+      almInput.disabled = false;
+      almInput.classList.remove("bg-stone-100", "opacity-70", "cursor-not-allowed");
+      almAsk.classList.remove("hidden");
+      almBadge.textContent = `${almInput.value || 0} min`;
+    }
+  }
+  if (brkCheck && brkInput && brkBadge && brkAsk) {
+    if (!brkCheck.checked) {
+      brkInput.value = "0";
+      brkInput.disabled = true;
+      brkInput.classList.add("bg-stone-100", "opacity-70", "cursor-not-allowed");
+      brkAsk.classList.add("hidden");
+      brkBadge.textContent = "0 min";
+    } else {
+      brkInput.disabled = false;
+      brkInput.classList.remove("bg-stone-100", "opacity-70", "cursor-not-allowed");
+      brkAsk.classList.remove("hidden");
+      brkBadge.textContent = `${brkInput.value || 0} min`;
+    }
+  }
 }
 
 function configurarEdicionNombre(pid, persona) {
@@ -307,14 +341,24 @@ async function pintarPersona(pid, turno = navegacion) {
     return;
   }
 
-  $("#p-titulo").textContent = p.nombre;
-  $("#p-inicial").textContent = (p.nombre || "?").charAt(0).toUpperCase();
-  $("#p-cargo").innerHTML = CFG.cargos.map(c =>
+  const pTitulo = $("#p-titulo");
+  const pInicial = $("#p-inicial");
+  const pCargo = $("#p-cargo");
+  const dFecha = $("#d-fecha");
+  const dAlm = $("#d-alm");
+  const dAlmInput = $("#d-alm-min");
+  const dBrk = $("#d-brk");
+  const dBrkInput = $("#d-brk-min");
+  if (pTitulo) pTitulo.textContent = p.nombre;
+  if (pInicial) pInicial.textContent = (p.nombre || "?").charAt(0).toUpperCase();
+  if (pCargo) pCargo.innerHTML = CFG.cargos.map(c =>
     `<option value="${esc(c.id)}">${esc(c.nombre)}</option>`
   ).join("");
-  $("#d-fecha").value = hoy();
-  $("#d-alm").onchange = sincronizarEtiquetas;
-  $("#d-brk").onchange = sincronizarEtiquetas;
+  if (dFecha) dFecha.value = hoy();
+  if (dAlm) dAlm.onchange = sincronizarEtiquetas;
+  if (dBrk) dBrk.onchange = sincronizarEtiquetas;
+  if (dAlmInput) dAlmInput.oninput = sincronizarEtiquetas;
+  if (dBrkInput) dBrkInput.oninput = sincronizarEtiquetas;
   sincronizarEtiquetas();
 
   configurarEdicionNombre(pid, p);
@@ -335,63 +379,303 @@ async function pintarPersona(pid, turno = navegacion) {
     };
   }
 
-  const formDia = $("#form-dia");
-  if (formDia) {
-    formDia.classList.add("min-w-0");
-    formDia.onsubmit = e => {
-      e.preventDefault();
-      const form = e.target;
-      const prestamoRaw = Number($("#d-pre").value);
-      const dia = {
-        fecha: $("#d-fecha").value,
-        cargoId: $("#p-cargo").value,
-        entrada: $("#d-ent").value,
-        salida: $("#d-sal").value,
-        almuerzo: $("#d-alm").checked,
-        break: $("#d-brk").checked,
-        prestamo: Number.isFinite(prestamoRaw) && prestamoRaw > 0 ? prestamoRaw : 0,
-        pagado: false
-      };
-      if (!dia.fecha || !dia.entrada || !dia.salida) {
-        return aviso("Completa fecha, entrada y salida.", true);
-      }
-      accion(async () => {
-        await D.crearDia(pid, dia);
-        form.reset();
-        $("#d-fecha").value = hoy();
-        sincronizarEtiquetas();
-        await pintarNomina(pid, navegacion);
-        modal?.close();
-      }, "Día agregado", form);
-    };
-  }
-
   const modal = $("#modal-dia");
+  const formDia = $("#form-dia");
+  let btnSubmitDia = null;
+
   const abrirModal = () => {
     if (!modal) return;
-    $("#form-dia")?.reset();
+    formDia?.reset();
     $("#d-fecha").value = hoy();
+    if (formDia) delete formDia.dataset.editingId;
+    if (btnSubmitDia) btnSubmitDia.textContent = "Agregar día";
+    // Checkboxes marcados por defecto con valores de configuración
+    $("#d-alm").checked = true;
+    $("#d-brk").checked = true;
+    $("#d-alm-min").value = CFG.almuerzo || 45;
+    $("#d-brk-min").value = CFG.break || 15;
     sincronizarEtiquetas();
     modal.showModal();
     $("#d-ent")?.focus();
   };
   const cerrarModal = () => modal?.close();
 
+  if (formDia) {
+    formDia.classList.add("min-w-0");
+    btnSubmitDia = formDia.querySelector("button[type='submit']");
+    formDia.onsubmit = e => {
+      e.preventDefault();
+      const form = e.target;
+      const editingId = form.dataset.editingId;
+      const prestamoRaw = Number($("#d-pre").value);
+      const almMin = Number($("#d-alm-min").value) || 0;
+      const brkMin = Number($("#d-brk-min").value) || 0;
+      const dia = {
+        fecha: $("#d-fecha").value,
+        cargoId: $("#p-cargo").value,
+        entrada: $("#d-ent").value,
+        salida: $("#d-sal").value,
+        almuerzo: $("#d-alm").checked,
+        almuerzoMin: almMin,
+        break: $("#d-brk").checked,
+        breakMin: brkMin,
+        prestamo: Number.isFinite(prestamoRaw) && prestamoRaw > 0 ? prestamoRaw : 0,
+        pagado: editingId ? ($("#d-pagado") ? $("#d-pagado").checked : false) : false
+      };
+      if (!dia.fecha || !dia.entrada || !dia.salida) {
+        return aviso("Completa fecha, entrada y salida.", true);
+      }
+      accion(async () => {
+        if (editingId) {
+          await D.actualizarDia(pid, editingId, dia);
+          delete form.dataset.editingId;
+          if (btnSubmitDia) btnSubmitDia.textContent = "Agregar día";
+          $("#modal-dia-titulo").textContent = "Registrar día trabajado";
+          $("#btn-cancelar-modal-dia").textContent = "Cancelar";
+        } else {
+          await D.crearDia(pid, dia);
+        }
+        form.reset();
+        $("#d-fecha").value = hoy();
+        sincronizarEtiquetas();
+        await pintarNomina(pid, navegacion);
+        modal?.close();
+      }, editingId ? "Día actualizado" : "Día agregado", form);
+    };
+  }
+
   $("#btn-abrir-modal-dia")?.addEventListener("click", abrirModal);
-  $("#btn-cerrar-modal-dia")?.addEventListener("click", cerrarModal);
-  $("#btn-cancelar-modal-dia")?.addEventListener("click", cerrarModal);
+  const cerrarModalDia = () => {
+    if (formDia) delete formDia.dataset.editingId;
+    if (btnSubmitDia) btnSubmitDia.textContent = "Agregar día";
+    const grupoPago = $("#grupo-pago-edicion");
+    if (grupoPago) grupoPago.classList.add("hidden");
+    const chkPagado = $("#d-pagado");
+    if (chkPagado) chkPagado.checked = false;
+    $("#modal-dia-titulo").textContent = "Registrar día trabajado";
+    $("#btn-cancelar-modal-dia").textContent = "Cancelar";
+    cerrarModal();
+  };
+
+  $("#btn-cerrar-modal-dia")?.addEventListener("click", cerrarModalDia);
+  $("#btn-cancelar-modal-dia")?.addEventListener("click", cerrarModalDia);
 
   await pintarNomina(pid, turno);
+
+  // Abre el modal precargado para editar un día existente
+  window.abrirModalEdicion = async idDia => {
+    if (!modal || !formDia) return;
+
+    const dia = filasNomina.find(d => d.id === idDia);
+    if (!dia) return;
+
+    // Para datos antiguos: si tiene almuerzoMin/breakMin usarlos, si no, inferir de almuerzo/break booleano + cfg
+    const almMin = Number(dia.almuerzoMin !== undefined ? dia.almuerzoMin : (dia.almuerzo === true ? CFG.almuerzo || 45 : 0));
+    const brkMin = Number(dia.breakMin !== undefined ? dia.breakMin : (dia.break === true ? CFG.break || 15 : 0));
+
+    // Precargar valores en el formulario
+    $("#d-fecha").value = dia.fecha;
+    $("#p-cargo").value = dia.cargoId || "";
+    $("#d-ent").value = dia.entrada || "";
+    $("#d-sal").value = dia.salida || "";
+    $("#d-pre").value = Number.isFinite(Number(dia.prestamo)) ? Number(dia.prestamo) : 0;
+
+    // Checkboxes y minutos
+    $("#d-alm").checked = almMin > 0;
+    $("#d-brk").checked = brkMin > 0;
+    $("#d-alm-min").value = almMin;
+    $("#d-brk-min").value = brkMin;
+
+    // Badges
+    $("#alm-min-badge").textContent = `${almMin} min`;
+    $("#brk-min-badge").textContent = `${brkMin} min`;
+
+    // Sincronizar estados (habilitar/deshabilitar inputs según checkbox)
+    sincronizarEtiquetas();
+
+    // Mostrar campo de pagado solo en modo edición
+    const grupoPago = $("#grupo-pago-edicion");
+    const chkPagado = $("#d-pagado");
+    if (grupoPago && chkPagado) {
+      grupoPago.classList.remove("hidden");
+      chkPagado.checked = dia.pagado === true;
+    }
+
+    // Marcar el form como modo edición guardando el id del día
+    formDia.dataset.editingId = idDia;
+    $("#modal-dia-titulo").textContent = "Editar día trabajado";
+    $("#btn-cancelar-modal-dia").textContent = "Cerrar";
+    if (btnSubmitDia) btnSubmitDia.textContent = "Guardar cambios";
+
+    modal.showModal();
+    $("#d-ent")?.focus();
+  };
+
+  // Listeners de filtros
+  const filtroTextoEl = $("#filtro-texto");
+  const filtroEstadoEl = $("#filtro-estado");
+  const btnLimpiar = $("#btn-limpiar-filtros");
+  const btnMarcarPagado = $("#btn-marcar-todos-pagado");
+
+  if (filtroTextoEl) {
+    filtroTextoEl.oninput = () => {
+      filtroTexto = filtroTextoEl.value;
+      pintarNomina(pid, navegacion);
+    };
+  }
+  if (filtroEstadoEl) {
+    filtroEstadoEl.onchange = () => {
+      filtroEstado = filtroEstadoEl.value;
+      pintarNomina(pid, navegacion);
+    };
+  }
+  if (btnLimpiar) {
+    btnLimpiar.onclick = () => {
+      filtroTexto = "";
+      filtroEstado = "todos";
+      if (filtroTextoEl) filtroTextoEl.value = "";
+      if (filtroEstadoEl) filtroEstadoEl.value = "todos";
+      pintarNomina(pid, navegacion);
+    };
+  }
+  // Estado del modal de pago múltiple
+  let pagoMultipleSeleccionados = new Set();
+
+  const abrirModalPagoMultiple = () => {
+    const modal = $("#modal-pago-multiple");
+    const lista = $("#pago-multiple-lista");
+    const contador = $("#pago-multiple-contador");
+    const totalEl = $("#pago-multiple-total");
+    const chkTodos = $("#pago-multiple-seleccionar-todos");
+    if (!modal || !lista || !contador || !totalEl || !chkTodos) return;
+
+    const pendientes = filasNomina.filter(d => d.pagado !== true);
+    pagoMultipleSeleccionados = new Set();
+
+    const calcularTotal = () => {
+      let total = 0;
+      for (const id of pagoMultipleSeleccionados) {
+        const d = filasNomina.find(x => x.id === id);
+        if (d) {
+          const c = calcDia(d, CFG);
+          if (c.ok) total += c.neto;
+        }
+      }
+      totalEl.textContent = cop(total);
+      contador.textContent = `${pagoMultipleSeleccionados.size} día${pagoMultipleSeleccionados.size !== 1 ? "s" : ""}`;
+    };
+
+    const renderLista = () => {
+      lista.innerHTML = pendientes.map(d => {
+        const c = calcDia(d, CFG);
+        const neto = c.ok ? c.neto : 0;
+        const seleccionado = pagoMultipleSeleccionados.has(d.id);
+        return `<label class="flex items-center justify-between gap-2 p-2 rounded-xl border border-stone-200 bg-white cursor-pointer touch-manipulation transition-colors hover:bg-stone-50 ${seleccionado ? "bg-niko-hielo/30 border-niko-rojo/30" : ""}">
+          <div class="flex-1 min-w-0">
+            <p class="text-sm font-medium text-stone-900 truncate">${esc(d.fecha)}</p>
+            <p class="text-xs text-stone-500 truncate">${esc(c.cargo || "—")}</p>
+          </div>
+          <div class="text-right">
+            <p class="num text-sm font-semibold text-stone-800 tabular-nums">${cop(neto)}</p>
+            <input type="checkbox" data-id="${esc(d.id)}" class="h-4 w-4 shrink-0 accent-[#B3122E] focus-visible:ring-2 focus-visible:ring-niko-rojo ${seleccionado ? "checked" : ""}">
+          </div>
+        </label>`;
+      }).join("");
+    };
+
+    renderLista();
+    calcularTotal();
+
+    chkTodos.checked = false;
+    chkTodos.onchange = () => {
+      if (chkTodos.checked) {
+        pendientes.forEach(d => pagoMultipleSeleccionados.add(d.id));
+      } else {
+        pagoMultipleSeleccionados.clear();
+      }
+      renderLista();
+      calcularTotal();
+    };
+
+    lista.onchange = e => {
+      const chk = e.target.closest("input[type=checkbox][data-id]");
+      if (!chk) return;
+      const id = chk.dataset.id;
+      if (chk.checked) pagoMultipleSeleccionados.add(id);
+      else pagoMultipleSeleccionados.delete(id);
+      // Actualizar "seleccionar todos" si todos están seleccionados
+      chkTodos.checked = pendientes.length > 0 && pendientes.every(d => pagoMultipleSeleccionados.has(d.id));
+      calcularTotal();
+    };
+
+    modal.showModal();
+  };
+
+  // Reemplazar btn-marcar-todos-pagado por apertura de modal de pago múltiple
+  if (btnMarcarPagado) {
+    btnMarcarPagado.textContent = "Pagar días pendientes";
+    btnMarcarPagado.onclick = () => {
+      const pendientes = filasNomina.filter(d => d.pagado !== true);
+      if (pendientes.length === 0) {
+        aviso("No hay días pendientes de pago");
+        return;
+      }
+      abrirModalPagoMultiple();
+    };
+  }
+
+  // Listeners del modal de pago múltiple
+  const btnCerrarPagoMultiple = $("#btn-cerrar-modal-pago-multiple");
+  const btnConfirmarPagoMultiple = $("#btn-confirmar-pago-multiple");
+
+  if (btnCerrarPagoMultiple) {
+    btnCerrarPagoMultiple.onclick = () => {
+      $("#modal-pago-multiple")?.close();
+      pagoMultipleSeleccionados = new Set();
+    };
+  }
+
+  if (btnConfirmarPagoMultiple) {
+    btnConfirmarPagoMultiple.onclick = async () => {
+      if (pagoMultipleSeleccionados.size === 0) {
+        aviso("Selecciona al menos un día", true);
+        return;
+      }
+      btnConfirmarPagoMultiple.disabled = true;
+      try {
+        for (const id of pagoMultipleSeleccionados) {
+          await D.actualizarDia(pid, id, { pagado: true });
+        }
+        $("#modal-pago-multiple")?.close();
+        pagoMultipleSeleccionados = new Set();
+        await pintarNomina(pid, navegacion);
+        aviso("Días marcados como pagados");
+      } catch (err) {
+        aviso("No se pudieron marcar los días como pagados", true);
+      } finally {
+        btnConfirmarPagoMultiple.disabled = false;
+      }
+    };
+  }
 }
 
 async function pintarNomina(pid, turno = navegacion) {
   const filas = await D.listarNomina(pid);
+  filasNomina = filas;
   if (turno !== navegacion) return;
 
   const r = resumen(filas, CFG);
-  const chips = r.diasPend.map(f =>
-    `<span class="rounded-full bg-white px-2.5 py-1 text-stone-900 num">${esc(f)}</span>`
-  ).join("");
+  let filasFiltradas = filas;
+  if (filtroTexto) {
+    const q = filtroTexto.toLowerCase();
+    filasFiltradas = filasFiltradas.filter(d => {
+      const c = calcDia(d, CFG);
+      return d.fecha.toLowerCase().includes(q) || (c.cargo || "").toLowerCase().includes(q) || cop(c.pago || 0).toLowerCase().includes(q) || cop(c.neto || 0).toLowerCase().includes(q);
+    });
+  }
+  if (filtroEstado !== "todos") {
+    filasFiltradas = filasFiltradas.filter(d => { const estaPagado = d.pagado === true; return filtroEstado === "pagado" ? estaPagado : !estaPagado; });
+  }
 
   const bento = $("#bento");
   if (bento) {
@@ -402,21 +686,21 @@ async function pintarNomina(pid, turno = navegacion) {
         <p class="num mt-2 font-display text-3xl font-bold sm:text-4xl">${cop(r.pendiente)}</p>
         <p class="mt-2 text-sm text-white/85">${r.diasPend.length} días sin pagar</p>
       </div>
-      <div class="min-w-0 rounded-3xl border border-stone-200 bg-white p-4 sm:p-5">
+      <div class="min-w-0 rounded-3xl border border-stone-200 glass p-4 sm:p-5">
         <p class="text-sm text-stone-600">Ya pagado</p>
         <p class="num mt-2 font-display text-xl font-bold text-stone-900 sm:text-2xl">${cop(r.pagado)}</p>
       </div>
-      <div class="min-w-0 rounded-3xl border border-stone-200 bg-white p-4 sm:p-5">
+      <div class="min-w-0 rounded-3xl border border-stone-200 glass p-4 sm:p-5">
         <p class="text-sm text-stone-600">Tiempo de más</p>
         <p class="num mt-2 font-display text-xl font-bold text-stone-900 sm:text-2xl">${hm(r.extraMin)}</p>
       </div>
-      <div class="min-w-0 rounded-3xl border border-stone-200 bg-white p-4 sm:p-5">
+      <div class="min-w-0 rounded-3xl border border-stone-200 glass p-4 sm:p-5">
         <p class="text-sm text-stone-600">Horas trabajadas</p>
         <p class="num mt-2 font-display text-xl font-bold text-stone-900 sm:text-2xl">${hm(r.trabMin)}</p>
       </div>
       <div class="col-span-2 min-w-0 rounded-3xl bg-niko-hielo p-4 sm:p-5 lg:col-span-3">
         <p class="text-sm font-semibold text-stone-900">Días sin pagar</p>
-        <p class="mt-3 flex flex-wrap gap-1.5 text-sm">${chips || '<span class="text-stone-700">Todo pagado</span>'}</p>
+        <p class="mt-3 flex flex-wrap gap-1.5 text-sm">${chipsFilas(filas) || '<span class="text-stone-700">Todo pagado</span>'}</p>
         ${r.incompletos ? `<p class="mt-3 text-xs text-stone-700">${r.incompletos} día(s) sin hora de entrada o salida no suman al total.</p>` : ""}
       </div>`;
   }
@@ -424,72 +708,77 @@ async function pintarNomina(pid, turno = navegacion) {
   const fila = d => {
     const c = calcDia(d, CFG);
     const n = fn => (c.ok ? fn() : `<span class="text-stone-500">—</span>`);
-    const hora = campo => `<input type="time" data-id="${esc(d.id)}" data-f="${campo}" aria-label="${campo === "entrada" ? "Hora de entrada" : "Hora de salida"}" value="${esc(d[campo] || "")}" class="min-h-10 min-w-0 rounded-lg border border-stone-300 px-2 py-1 text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo sm:text-sm">`;
-    const check = campo => {
-      const etiqueta = campo === "almuerzo" ? "Almorzó" : campo === "break" ? "Tomó break" : "Pagado";
-      return `<label class="inline-flex min-h-10 cursor-pointer items-center gap-2 whitespace-nowrap px-1.5 text-xs font-medium text-stone-800 touch-manipulation">
-        <input type="checkbox" data-id="${esc(d.id)}" data-f="${campo}" aria-label="${etiqueta}" ${d[campo] ? "checked" : ""} class="h-4 w-4 accent-[#B3122E] focus-visible:ring-2 focus-visible:ring-niko-rojo">
-        <span>${d[campo] ? "Sí" : "No"}</span>
-      </label>`;
-    };
+    const estaPagado = d.pagado === true;
+    const filaClase = estaPagado ? "fila-pagado" : "fila-pendiente";
+    const estadoHTML = estaPagado
+      ? `<span class="estado-badge estado-pagado">Pagado</span>`
+      : `<span class="estado-badge estado-pendiente">Por pagar</span>`;
+
+    // Texto de pausas: mostrar estado y minutos
+    const almChecked = d.almuerzo === true;
+    const brkChecked = d.break === true;
+    const almMin = Number(d.almuerzoMin !== undefined ? d.almuerzoMin : (almChecked ? CFG.almuerzo || 45 : 0));
+    const brkMin = Number(d.breakMin !== undefined ? d.breakMin : (brkChecked ? CFG.break || 15 : 0));
+    const almTexto = almChecked ? `Sí <span class="text-stone-500">${almMin} min</span>` : "No";
+    const brkTexto = brkChecked ? `Sí <span class="text-stone-500">${brkMin} min</span>` : "No";
+
     const prestamoVal = Number.isFinite(Number(d.prestamo)) ? Number(d.prestamo) : 0;
 
-    return `<tr class="border-t border-stone-100 transition-colors hover:bg-stone-50">
+    return `<tr class="border-t border-stone-100 transition-colors hover:bg-stone-50 ${filaClase}">
       <td class="num whitespace-nowrap p-3 font-medium text-stone-900">${esc(d.fecha)}</td>
       <td class="p-3 text-stone-800">${esc(c.cargo || "—")}${c.huerfano ? ` <span class="rounded bg-amber-100 px-1.5 py-0.5 text-xs font-medium text-amber-900">(cargo borrado)</span>` : ""}</td>
-      <td class="p-3">${hora("entrada")}</td>
-      <td class="p-3">${hora("salida")}</td>
-      <td class="p-3 text-center">${check("almuerzo")}</td>
-      <td class="p-3 text-center">${check("break")}</td>
+      <td class="p-3 font-mono text-sm text-stone-800">${esc(d.entrada || "—")}</td>
+      <td class="p-3 font-mono text-sm text-stone-800">${esc(d.salida || "—")}</td>
+      <td class="p-3 text-center text-stone-800">${almTexto}</td>
+      <td class="p-3 text-center text-stone-800">${brkTexto}</td>
       <td class="num p-3 text-stone-800">${n(() => hm(c.trab))}</td>
-      <td class="num p-3 text-stone-800">${n(() => hm(c.normal))}</td>
       <td class="num p-3 text-stone-800">${n(() => hm(c.extra))}</td>
       <td class="num p-3 text-stone-800">${n(() => cop(c.pago))}</td>
-      <td class="p-3"><input type="number" min="0" step="100" data-id="${esc(d.id)}" data-f="prestamo" value="${prestamoVal}" aria-label="Préstamo" class="num min-h-10 w-28 min-w-0 rounded-lg border border-stone-300 px-2 py-1 text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo sm:text-sm"></td>
+      <td class="p-3 num text-stone-800">${esc(cop(prestamoVal))}</td>
       <td class="num p-3 font-semibold text-stone-900">${n(() => cop(c.neto))}</td>
-      <td class="p-3 text-center">${check("pagado")}</td>
-      <td class="p-3 text-right"><button type="button" data-del="${esc(d.id)}" class="inline-flex min-h-10 min-w-10 cursor-pointer items-center justify-center rounded-lg p-2 text-stone-600 touch-manipulation transition-colors hover:bg-red-50 hover:text-red-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo" aria-label="Eliminar día">${ICON_TRASH}</button></td>
+      <td class="p-3 text-center">${estadoHTML}</td>
+      <td class="p-3 text-right">
+        <div class="acciones-fila">
+          <button type="button" data-edit="${esc(d.id)}" class="btn-editar-fila" aria-label="Editar día" title="Editar">${SVG("M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z")}</button>
+          <button type="button" data-del="${esc(d.id)}" class="btn-eliminar-fila" aria-label="Eliminar día" title="Eliminar">${ICON_TRASH}</button>
+        </div>
+      </td>
     </tr>`;
   };
 
   const tbody = $("#tbody");
   if (!tbody) return;
-  tbody.innerHTML = filas.map(fila).join("") ||
-    `<tr><td colspan="14" class="p-8 text-center text-stone-600">Sin días registrados todavía.</td></tr>`;
-
-  tbody.onchange = e => {
-    const t = e.target;
-    const campo = t.dataset.f;
-    if (!campo || !t.dataset.id) return;
-    let valor;
-    if (t.type === "checkbox") {
-      valor = t.checked;
-    } else if (t.type === "number") {
-      const num = Number(t.value);
-      valor = Number.isFinite(num) && num >= 0 ? num : 0;
-    } else {
-      valor = t.value;
-    }
-    accion(async () => {
-      await D.actualizarDia(pid, t.dataset.id, { [campo]: valor });
-      await pintarNomina(pid, navegacion);
-    });
-  };
+  tbody.innerHTML = filasFiltradas.map(fila).join("") ||
+    `<tr><td colspan="13" class="p-8 text-center text-stone-600">Sin días registrados todavía.</td></tr>`;
 
   tbody.onclick = e => {
-    const b = e.target.closest("[data-del]");
-    if (!b) return;
-    const listo = pedirConfirmacion(
-      b,
-      "Pulsa de nuevo en la papelera para eliminar este día.",
-      "¿Eliminar?"
-    );
-    if (!listo) return;
-    accion(async () => {
-      await D.eliminarDia(pid, b.dataset.del);
-      await pintarNomina(pid, navegacion);
-    }, "Día eliminado");
+    const editar = e.target.closest("[data-edit]");
+    const eliminar = e.target.closest("[data-del]");
+    if (editar) {
+      abrirModalEdicion(editar.dataset.edit);
+      return;
+    }
+    if (eliminar) {
+      const listo = pedirConfirmacion(
+        eliminar,
+        "Pulsa de nuevo en la papelera para eliminar este día.",
+        "¿Eliminar?"
+      );
+      if (!listo) return;
+      accion(async () => {
+        await D.eliminarDia(pid, eliminar.dataset.del);
+        await pintarNomina(pid, navegacion);
+      }, "Día eliminado");
+    }
   };
+}
+
+/* Chips de días sin pagar para el bento */
+function chipsFilas(filas) {
+  return filas
+    .filter(d => d.pagado !== true)
+    .map(f => `<span class="rounded-full bg-white px-2.5 py-1 text-stone-900 num">${esc(f.fecha)}</span>`)
+    .join("");
 }
 
 /* ---------- Configuración ---------- */

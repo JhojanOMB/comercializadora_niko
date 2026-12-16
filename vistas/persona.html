@@ -11,7 +11,7 @@
   </div>
 
   <!-- 2. Perfil y acciones sobre la persona -->
-  <header class="min-w-0 rounded-3xl border border-stone-200 bg-white p-4 shadow-2xs sm:p-6">
+  <header class="min-w-0 rounded-3xl border border-stone-200 glass p-4 sm:p-6">
     <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
       <div class="flex min-w-0 items-center gap-3.5">
         <span
@@ -90,57 +90,84 @@
     <div id="bento" class="grid min-w-0 grid-cols-2 gap-3.5 sm:gap-4 lg:grid-cols-4"></div>
   </section>
 
-  <!-- 4. Detalle diario de nómina -->
+  <!-- 4. Filtros y búsqueda -->
+  <section aria-label="Filtros de nómina" class="min-w-0">
+    <div class="rounded-3xl border border-stone-200 glass p-4 sm:p-5">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div class="flex min-w-0 flex-1 gap-3">
+          <div class="relative flex-1 min-w-0">
+            <input
+              id="filtro-texto"
+              type="search"
+              placeholder="Buscar por fecha, cargo o monto…"
+              aria-label="Buscar días"
+              class="w-full min-h-10 pl-9 pr-3 rounded-xl border border-stone-300 bg-stone-50 px-3 py-2 text-base text-stone-900 placeholder:text-stone-400 touch-manipulation transition-colors focus:border-niko-rojo focus:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo/30 sm:text-sm"
+            >
+          </div>
+          <select
+            id="filtro-estado"
+            class="min-h-10 w-auto shrink-0 rounded-xl border border-stone-300 bg-stone-50 px-3 py-2 text-base text-stone-900 touch-manipulation transition-colors focus:border-niko-rojo focus:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo/30 sm:text-sm"
+          >
+            <option value="todos">Todos los estados</option>
+            <option value="pendiente">Por pagar (pendiente)</option>
+            <option value="pagado">Ya pagado</option>
+          </select>
+        </div>
+        <div class="flex items-center gap-2">
+          <button
+            id="btn-limpiar-filtros"
+            type="button"
+            class="inline-flex min-h-10 cursor-pointer items-center justify-center rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs font-semibold text-stone-700 touch-manipulation transition-colors hover:bg-stone-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-400 sm:px-3.5"
+          >
+            Limpiar
+          </button>
+          <button
+            id="btn-marcar-todos-pagado"
+            type="button"
+            class="inline-flex min-h-10 cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-niko-rojo px-3 py-2 text-xs font-semibold text-white touch-manipulation transition-colors duration-200 hover:bg-[#960e26] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo sm:px-3.5"
+          >
+            <span class="text-xs">Marcar pagado</span>
+          </button>
+        </div>
+      </div>
+      <p id="contador-filas" class="mt-2.5 text-xs text-stone-500"></p>
+    </div>
+  </section>
+
+  <!-- 5. Detalle diario de nómina -->
   <section aria-label="Detalle de días trabajados" class="min-w-0 space-y-2.5">
     <div class="flex items-center justify-between gap-2 px-1">
       <h2 class="font-display text-lg font-bold text-stone-900">Días registrados</h2>
       <span class="text-xs text-stone-600 md:hidden">Desliza horizontalmente para ver todas las columnas</span>
     </div>
 
-    <div class="w-full max-w-full overflow-x-auto rounded-3xl border border-stone-200 bg-white shadow-2xs">
-      <table class="w-full min-w-[1160px] border-collapse text-sm">
+    <div class="w-full max-w-full overflow-x-auto rounded-3xl border border-stone-200 glass shadow-sm">
+      <table class="w-full min-w-[1200px] border-collapse text-sm">
         <thead class="border-b border-stone-200 bg-stone-50 text-left text-xs font-semibold uppercase tracking-wide text-stone-700">
           <tr>
-            <th scope="col" class="px-3.5 py-3">Fecha</th>
-            <th scope="col" class="px-3.5 py-3">Cargo</th>
-            <th scope="col" class="px-3.5 py-3">Entrada</th>
-            <th scope="col" class="border-r border-stone-200/80 px-3.5 py-3">Salida</th>
+            <th scope="col" class="px-3.5 py-3 sticky top-0 z-10 bg-stone-50">Fecha</th>
+            <th scope="col" class="px-3.5 py-3 sticky top-0 z-10 bg-stone-50">Cargo</th>
+            <th scope="col" class="px-3.5 py-3 sticky top-0 z-10 bg-stone-50">Entrada</th>
+            <th scope="col" class="border-r border-stone-200/80 px-3.5 py-3 sticky top-0 z-10 bg-stone-50">Salida</th>
 
-            <th scope="col" class="px-3 py-3 text-center">
+            <th scope="col" class="px-3 py-3 text-center sticky top-0 z-10 bg-stone-50">
               Almuerzo
-              <span data-ayuda="Marcado: se descontó el tiempo de almuerzo."></span>
+              <span class="block text-[10px] text-stone-500">(min)</span>
             </th>
-            <th scope="col" class="border-r border-stone-200/80 px-3 py-3 text-center">
+            <th scope="col" class="border-r border-stone-200/80 px-3 py-3 text-center sticky top-0 z-10 bg-stone-50">
               Break
-              <span data-ayuda="Marcado: se descontó el tiempo de break."></span>
+              <span class="block text-[10px] text-stone-500">(min)</span>
             </th>
 
-            <th scope="col" class="px-3 py-3">
-              Trabajado
-              <span data-ayuda="Tiempo real menos almuerzo y break marcados."></span>
-            </th>
-            <th scope="col" class="px-3 py-3">
-              Normal
-              <span data-ayuda="Horas dentro de la jornada normal de la configuración."></span>
-            </th>
-            <th scope="col" class="border-r border-stone-200/80 px-3 py-3">
-              De más
-              <span data-ayuda="Horas por encima de la jornada normal. Se pagan a la misma tarifa por hora, sin recargo."></span>
-            </th>
+            <th scope="col" class="px-3 py-3 sticky top-0 z-10 bg-stone-50">Trabajado</th>
+            <th scope="col" class="border-r border-stone-200/80 px-3 py-3 sticky top-0 z-10 bg-stone-50">De más</th>
 
-            <th scope="col" class="px-3 py-3">Pago</th>
-            <th scope="col" class="px-3 py-3">Préstamo</th>
-            <th scope="col" class="border-r border-stone-200/80 bg-niko-hielo/50 px-3.5 py-3 text-stone-900">
-              Neto
-            </th>
+            <th scope="col" class="px-3 py-3 sticky top-0 z-10 bg-stone-50">Pago</th>
+            <th scope="col" class="px-3 py-3 sticky top-0 z-10 bg-stone-50">Préstamo</th>
+            <th scope="col" class="border-r border-stone-200/80 bg-niko-hielo/50 px-3.5 py-3 sticky top-0 z-10 bg-stone-50 text-stone-900">Neto</th>
 
-            <th scope="col" class="px-3 py-3 text-center">
-              Pagado
-              <span data-ayuda="Marca el día cuando ya se le pagó a la persona."></span>
-            </th>
-            <th scope="col" class="px-3 py-3 text-right">
-              <span class="sr-only">Acciones</span>
-            </th>
+            <th scope="col" class="px-3 py-3 text-center sticky top-0 z-10 bg-stone-50">Estado</th>
+            <th scope="col" class="px-3 py-3 text-right sticky top-0 z-10 bg-stone-50"><span class="sr-only">Acciones</span></th>
           </tr>
         </thead>
         <tbody id="tbody" class="divide-y divide-stone-100"></tbody>
@@ -152,7 +179,7 @@
   <dialog
     id="modal-dia"
     aria-labelledby="modal-dia-titulo"
-    class="m-auto w-full max-w-2xl rounded-3xl border border-stone-200 bg-white p-0 text-stone-900 shadow-2xl backdrop:bg-stone-950/50 open:flex open:flex-col"
+    class="m-auto w-full max-w-2xl rounded-3xl border border-stone-200 glass p-0 text-stone-900 shadow-sm open:flex open:flex-col"
   >
     <div class="flex items-center justify-between gap-3 border-b border-stone-100 px-5 py-4 sm:px-6">
       <div class="min-w-0">
@@ -230,21 +257,37 @@
       <div class="grid min-w-0 grid-cols-1 gap-4 border-t border-stone-100 pt-4 sm:grid-cols-2">
         <div class="min-w-0 space-y-1.5 sm:col-span-2">
           <span class="block text-sm font-medium text-stone-800">Descuentos de pausa</span>
-          <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-            <div class="flex min-h-11 min-w-0 items-center justify-between gap-2 rounded-xl border border-stone-200 bg-stone-50 px-3.5 py-2">
-              <label for="d-alm" class="inline-flex min-w-0 flex-1 cursor-pointer items-center gap-2.5 text-sm font-medium text-stone-800 touch-manipulation">
-                <input id="d-alm" type="checkbox" checked class="h-4 w-4 shrink-0 accent-[#B3122E] focus-visible:ring-2 focus-visible:ring-niko-rojo">
-                <span id="t-alm" class="truncate">Sí almorzó</span>
-              </label>
-              <span data-ayuda="Si está marcado, se descuentan los minutos de almuerzo de la configuración."></span>
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <!-- Almuerzo: checkbox + input de minutos -->
+            <div class="min-w-0 space-y-1.5">
+              <div class="flex items-center justify-between gap-2 rounded-xl border border-stone-200 bg-stone-50 px-3.5 py-2">
+                <label class="inline-flex min-w-0 flex-1 cursor-pointer items-center gap-2.5 text-sm font-medium text-stone-800 touch-manipulation">
+                  <input id="d-alm" type="checkbox" checked class="h-4 w-4 shrink-0 accent-[#B3122E] focus-visible:ring-2 focus-visible:ring-niko-rojo">
+                  <span id="t-alm" class="truncate">Tomó almuerzo</span>
+                </label>
+                <span id="alm-min-badge" class="text-xs font-medium text-stone-500">45 min</span>
+              </div>
+              <div class="flex items-center gap-2 text-sm text-stone-600">
+                <input id="d-alm-min" type="number" min="0" step="5" value="45" aria-label="Minutos de almuerzo" class="num w-20 min-w-0 rounded-lg border border-stone-300 bg-stone-100 px-2 py-1 text-stone-700 sm:text-sm opacity-70 cursor-not-allowed">
+                <span id="alm-ask" class="hidden text-xs text-stone-500 italic">¿Tiempo diferente?</span>
+              </div>
+              <span data-ayuda="Marque si tomó almuerzo. Puede editar los minutos si tomó un tiempo diferente."></span>
             </div>
 
-            <div class="flex min-h-11 min-w-0 items-center justify-between gap-2 rounded-xl border border-stone-200 bg-stone-50 px-3.5 py-2">
-              <label for="d-brk" class="inline-flex min-w-0 flex-1 cursor-pointer items-center gap-2.5 text-sm font-medium text-stone-800 touch-manipulation">
-                <input id="d-brk" type="checkbox" class="h-4 w-4 shrink-0 accent-[#B3122E] focus-visible:ring-2 focus-visible:ring-niko-rojo">
-                <span id="t-brk" class="truncate">No tomó break</span>
-              </label>
-              <span data-ayuda="Si está marcado, se descuentan los minutos de break de la configuración."></span>
+            <!-- Break: checkbox + input de minutos -->
+            <div class="min-w-0 space-y-1.5">
+              <div class="flex items-center justify-between gap-2 rounded-xl border border-stone-200 bg-stone-50 px-3.5 py-2">
+                <label class="inline-flex min-w-0 flex-1 cursor-pointer items-center gap-2.5 text-sm font-medium text-stone-800 touch-manipulation">
+                  <input id="d-brk" type="checkbox" checked class="h-4 w-4 shrink-0 accent-[#B3122E] focus-visible:ring-2 focus-visible:ring-niko-rojo">
+                  <span id="t-brk" class="truncate">Tomó break</span>
+                </label>
+                <span id="brk-min-badge" class="text-xs font-medium text-stone-500">15 min</span>
+              </div>
+              <div class="flex items-center gap-2 text-sm text-stone-600">
+                <input id="d-brk-min" type="number" min="0" step="5" value="15" aria-label="Minutos de break" class="num w-20 min-w-0 rounded-lg border border-stone-300 bg-stone-100 px-2 py-1 text-stone-700 sm:text-sm opacity-70 cursor-not-allowed">
+                <span id="brk-ask" class="hidden text-xs text-stone-500 italic">¿Tiempo diferente?</span>
+              </div>
+              <span data-ayuda="Marque si tomó break. Puede editar los minutos si tomó un tiempo diferente."></span>
             </div>
           </div>
         </div>
@@ -268,6 +311,14 @@
         </div>
       </div>
 
+      <!-- Grupo C: Estado de pago (solo en modo edición) -->
+      <div class="hidden" id="grupo-pago-edicion">
+        <div class="flex items-center gap-2">
+          <input id="d-pagado" type="checkbox" class="h-4 w-4 shrink-0 accent-[#B3122E] focus-visible:ring-2 focus-visible:ring-niko-rojo">
+          <label for="d-pagado" class="text-sm font-medium text-stone-800">Marcar día como pagado</label>
+        </div>
+      </div>
+
       <div class="flex flex-col-reverse gap-2.5 border-t border-stone-100 pt-4 sm:flex-row sm:justify-end">
         <button
           id="btn-cancelar-modal-dia"
@@ -284,5 +335,69 @@
         </button>
       </div>
     </form>
+  </dialog>
+
+  <!-- 6. Modal de pago múltiple -->
+  <dialog
+    id="modal-pago-multiple"
+    aria-labelledby="modal-pago-multiple-titulo"
+    class="m-auto w-full max-w-md rounded-3xl border border-stone-200 glass p-0 text-stone-900 shadow-sm open:flex open:flex-col"
+  >
+    <div class="flex items-center justify-between gap-3 border-b border-stone-100 px-5 py-4 sm:px-6">
+      <div class="min-w-0">
+        <h2 id="modal-pago-multiple-titulo" class="font-display text-lg font-bold text-stone-900">
+          Pagar días pendientes
+        </h2>
+        <p id="modal-pago-multiple-subtitulo" class="text-xs text-stone-600 sm:text-sm">
+          Selecciona los días que deseas marcar como pagados
+        </p>
+      </div>
+      <button
+        id="btn-cerrar-modal-pago-multiple"
+        type="button"
+        aria-label="Cerrar ventana"
+        class="inline-flex min-h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-stone-200 text-base font-semibold text-stone-700 touch-manipulation transition-colors duration-200 hover:bg-stone-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo"
+      >
+        <span aria-hidden="true">×</span>
+      </button>
+    </div>
+
+    <div class="p-5 sm:p-6">
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <label for="pago-multiple-seleccionar-todos" class="text-sm font-medium text-stone-800 cursor-pointer">
+            <input id="pago-multiple-seleccionar-todos" type="checkbox" class="h-4 w-4 shrink-0 accent-[#B3122E] focus-visible:ring-2 focus-visible:ring-niko-rojo">
+            Seleccionar todos
+          </label>
+          <span id="pago-multiple-contador" class="text-xs text-stone-500">0 días</span>
+        </div>
+
+        <div id="pago-multiple-lista" class="max-h-60 overflow-y-auto space-y-2 pr-2">
+          <!-- Los días pendientes se inyectan aquí por JS -->
+        </div>
+
+        <div class="border-t border-stone-200 pt-4">
+          <p class="text-xs text-stone-500 mb-2">Total a pagar:</p>
+          <p id="pago-multiple-total" class="num font-display text-xl font-bold text-stone-900 tabular-nums">$ 0</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="border-t border-stone-100 p-4 sm:p-5 flex flex-col-reverse sm:flex-row sm:justify-end gap-3">
+      <button
+        id="btn-cancelar-modal-pago-multiple"
+        type="button"
+        class="inline-flex min-h-10 cursor-pointer items-center justify-center rounded-xl border border-stone-300 bg-white px-4 py-2 text-sm font-semibold text-stone-800 touch-manipulation transition-colors duration-200 hover:bg-stone-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo"
+      >
+        Cancelar
+      </button>
+      <button
+        id="btn-confirmar-pago-multiple"
+        type="button"
+        class="inline-flex min-h-10 cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-niko-rojo px-4 py-2 text-sm font-semibold text-white touch-manipulation transition-colors duration-200 hover:bg-[#960e26] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-niko-rojo"
+      >
+        <span>Confirmar pago</span>
+      </button>
+    </div>
   </dialog>
 </section>
